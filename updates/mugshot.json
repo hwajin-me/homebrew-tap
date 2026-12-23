@@ -1,16 +1,16 @@
 {
-  "tag_name": "v2.0.5",
-  "name": "mugshot-v2.0.5",
-  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/mugshot-v2.0.5",
-  "body": "- Use the central signed Sparkle feed for automatic and manual updates.",
+  "tag_name": "v2.0.6",
+  "name": "mugshot-v2.0.6",
+  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/mugshot-v2.0.6",
+  "body": "- Keep Mugshot first by default and add an option to run an existing pam_reattach rule first.\n- Recognize administrator prompts for the System keychain, preserve user input and leave Allow or Deny to the user.\n- Improve recovery after interrupted installation or removal and report incomplete cleanup.\n- Reduce repeated checks in Settings and speed up processing of fragmented enrollment frames.",
   "draft": false,
   "prerelease": false,
   "assets": [
     {
       "name": "Mugshot.pkg",
-      "size": 40336487,
-      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/mugshot-v2.0.5/Mugshot.pkg",
-      "digest": "sha256:234eb34df458c28722a08cb543d40527e6a9f03c2a5f1b5581ccbf3e740e04e5"
+      "size": 40433813,
+      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/mugshot-v2.0.6/Mugshot.pkg",
+      "digest": "sha256:cba22023a5f507ca7174b2632b8fa4304f92b77a0eedd045de50eada95db53a4"
     }
   ]
 }

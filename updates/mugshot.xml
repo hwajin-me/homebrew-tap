@@ -3,13 +3,16 @@
     <channel>
         <title>Mugshot</title>
         <item>
-            <title>2.0.5</title>
-            <pubDate>Wed, 23 Dec 2026 17:19:09 +0900</pubDate>
-            <sparkle:version>106</sparkle:version>
-            <sparkle:shortVersionString>2.0.5</sparkle:shortVersionString>
+            <title>2.0.6</title>
+            <pubDate>Wed, 23 Dec 2026 17:25:59 +0900</pubDate>
+            <sparkle:version>107</sparkle:version>
+            <sparkle:shortVersionString>2.0.6</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <enclosure url="https://github.com/hwajin-me/homebrew-tap/releases/download/mugshot-v2.0.5/Mugshot.dmg" length="39822500" type="application/octet-stream" sparkle:edSignature="SBnedwCKVoao2OkcBYrOGDeut+s284W9tZ3mGqUxxGSjxwAA2GWQ1mcHArfE+W1HpIMQrsnhHFPWoN4sbfhzAA==" />
-        <description>&lt;pre&gt;- Use the central signed Sparkle feed for automatic and manual updates.&lt;/pre&gt;</description></item>
+            <enclosure url="https://github.com/hwajin-me/homebrew-tap/releases/download/mugshot-v2.0.6/Mugshot.dmg" length="39883976" type="application/octet-stream" sparkle:edSignature="kaHIjC2Pgb7NTZlE2LqFaNU+Tb5rjoB7l3QnrP+qdbcK4O0bePs3Ok65Q2gC+vZWeoQ1V8/hVL0afiXWa8KGCg==" />
+        <description>&lt;pre&gt;- Keep Mugshot first by default and add an option to run an existing pam_reattach rule first.
+- Recognize administrator prompts for the System keychain, preserve user input and leave Allow or Deny to the user.
+- Improve recovery after interrupted installation or removal and report incomplete cleanup.
+- Reduce repeated checks in Settings and speed up processing of fragmented enrollment frames.&lt;/pre&gt;</description></item>
     </channel>
 </rss>
