@@ -9,6 +9,6 @@
             <sparkle:shortVersionString>1.8.7</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
             <enclosure url="https://github.com/hwajin-me/homebrew-tap/releases/download/open-caffeine-v1.8.7/Open-Caffeine-1.8.7.zip" length="5758547" type="application/octet-stream" sparkle:edSignature="4rJn+YCIAcRFLM7O42Ctx4rCsxJ3NqaXSHL0UPlij7j5t1WuJuhuWST707EVh/+4LSW1xxuAOB8evhFgblw2Dw==" />
-        </item>
+        <description>&lt;pre&gt;Automatic and manual update checks use the central signed Sparkle feed.&lt;/pre&gt;</description></item>
     </channel>
 </rss>

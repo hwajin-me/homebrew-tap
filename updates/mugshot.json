@@ -2,7 +2,7 @@
   "tag_name": "v2.0.5",
   "name": "mugshot-v2.0.5",
   "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/mugshot-v2.0.5",
-  "body": "- Use the central signed Sparkle feed for automatic and manual updates.\n",
+  "body": "- Use the central signed Sparkle feed for automatic and manual updates.",
   "draft": false,
   "prerelease": false,
   "assets": [

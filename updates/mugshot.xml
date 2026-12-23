@@ -10,6 +10,6 @@
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
             <enclosure url="https://github.com/hwajin-me/homebrew-tap/releases/download/mugshot-v2.0.5/Mugshot.dmg" length="39822500" type="application/octet-stream" sparkle:edSignature="SBnedwCKVoao2OkcBYrOGDeut+s284W9tZ3mGqUxxGSjxwAA2GWQ1mcHArfE+W1HpIMQrsnhHFPWoN4sbfhzAA==" />
-        </item>
+        <description>&lt;pre&gt;- Use the central signed Sparkle feed for automatic and manual updates.&lt;/pre&gt;</description></item>
     </channel>
 </rss>

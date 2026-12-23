@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Refresh one app from a published release in the central distribution repository."""
 import hashlib
+import html
 import json
 import re
 import subprocess
@@ -34,6 +35,22 @@ def public_tag(tag):
     return app, version
 
 
+def release_notes(release):
+    notes = (release.get("body") or "").strip()
+    if not notes:
+        raise ValueError("A published release must include update notes")
+    return notes
+
+
+def write_changelog(directory, app):
+    versions = sorted(
+        (file.stem for file in directory.glob("[0-9]*.md")),
+        key=version_key, reverse=True
+    )
+    entries = "".join(f"- [{version}]({version}.md)\n" for version in versions)
+    (directory / "CHANGELOG.md").write_text(f"# {app} changelog\n\n{entries}")
+
+
 def import_public_release(tag):
     app, version = public_tag(tag)
     fields = "tagName,isDraft,isPrerelease,body,assets"
@@ -44,6 +61,7 @@ def import_public_release(tag):
     ]))
     if upstream["tagName"] != source_tag or upstream["isDraft"] or upstream["isPrerelease"]:
         raise ValueError("Source release must be published and stable")
+    notes_text = release_notes(upstream)
     names = [ASSETS[app].format(version=version)]
     if app in {"open-caffeine", "mugshot"}:
         names.append("appcast.xml")
@@ -73,7 +91,7 @@ def import_public_release(tag):
                                 capture_output=True)
         if result.returncode:
             notes = directory / "release-notes.md"
-            notes.write_text(upstream["body"] or "")
+            notes.write_text(notes_text + "\n")
             gh("release", "create", tag, "--draft", "--latest=false", "--title",
                f"{app} {version}", "--notes-file", str(notes))
             central = {"isDraft": True, "assets": []}
@@ -164,6 +182,7 @@ def sync(tag):
                             "tagName,isDraft,isPrerelease,body,assets,url"))
     if release["tagName"] != tag or release["isDraft"] or release["isPrerelease"]:
         raise ValueError(f"{tag} must be a published stable release")
+    notes_text = release_notes(release)
     filename = ASSETS[app].format(version=version)
     assets = {asset["name"]: asset for asset in release["assets"]}
     asset = assets[filename]
@@ -186,7 +205,7 @@ def sync(tag):
             raise ValueError(f"Expected one {key} in {cask}")
     metadata = {
         "tag_name": f"v{version}", "name": tag, "html_url": release["url"],
-        "body": release["body"], "draft": False, "prerelease": False,
+        "body": notes_text, "draft": False, "prerelease": False,
         "assets": [{"name": filename, "size": asset["size"],
                     "browser_download_url": url, "digest": digest}],
     }
@@ -195,11 +214,17 @@ def sync(tag):
         feed = validated_appcast(app, version, assets, gh(
             "release", "download", tag, "-p", "appcast.xml", "-O", "-"
         ))
+        for item in feed.findall("./channel/item"):
+            description = item.find("description")
+            if description is None:
+                description = ET.SubElement(item, "description")
+            description.text = f"<pre>{html.escape(notes_text)}</pre>"
     cask.write_text(source)
     (ROOT / "updates" / f"{app}.json").write_text(json.dumps(metadata, indent=2) + "\n")
     notes = ROOT / "release-notes" / app
     notes.mkdir(exist_ok=True)
-    (notes / f"{version}.md").write_text(f"# {tag}\n\n{(release['body'] or '').rstrip()}\n")
+    (notes / f"{version}.md").write_text(f"# {tag}\n\n{notes_text}\n")
+    write_changelog(notes, app)
     if feed is not None:
         ET.register_namespace("sparkle", SPARKLE[1:-1])
         ET.ElementTree(feed).write(ROOT / "updates" / f"{app}.xml",
