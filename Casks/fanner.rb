@@ -1,7 +1,7 @@
 cask "fanner" do
-  version "2.7.2"
+  version "2.7.3"
   # Version and checksum are updated by the release workflow.
-  sha256 "aa781b643c796ccb90c18d35cafe24c18d3dc8b36a11917f4044d24a7fa7c4bf"
+  sha256 "45ce6ff56fb0c7f3b7889d729092792c7a69349795ffac29b6a9f9693b503e59"
 
   url "https://github.com/hwajin-me/homebrew-tap/releases/download/fanner-v#{version}/Fanner.dmg"
   name "Fanner"
