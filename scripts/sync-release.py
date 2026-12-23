@@ -8,7 +8,8 @@ import subprocess
 import sys
 import tempfile
 import xml.etree.ElementTree as ET
-from pathlib import Path
+from pathlib import Path, PurePosixPath
+import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "hwajin-me/homebrew-tap"
@@ -51,6 +52,43 @@ def write_changelog(directory, app):
     (directory / "CHANGELOG.md").write_text(f"# {app} changelog\n\n{entries}")
 
 
+def assess_source_assets(app, directory, names):
+    if sys.platform != "darwin":
+        raise ValueError("Public source imports need a macOS runner to verify notarization")
+    app_bundles = {
+        "open-caffeine": "Open Caffeine.app",
+        "metrix": "Metrix.app",
+        "vaultpass": "VaultPass.app",
+    }
+    for name in names:
+        asset = directory / name
+        if asset.suffix == ".zip":
+            extraction = directory / "verification"
+            with zipfile.ZipFile(asset) as archive:
+                entries = archive.infolist()
+                symlinks = {PurePosixPath(entry.filename) for entry in entries
+                            if (entry.external_attr >> 16) & 0o170000 == 0o120000}
+                for entry in entries:
+                    path = PurePosixPath(entry.filename)
+                    if path.is_absolute() or ".." in path.parts or any(p in symlinks for p in path.parents):
+                        raise ValueError("Unsafe path in release ZIP")
+            subprocess.run(["ditto", "-x", "-k", str(asset), str(extraction)], check=True)
+            asset = extraction / app_bundles[app]
+            if not asset.is_dir() or asset.is_symlink():
+                raise ValueError("Release ZIP does not contain the expected app bundle")
+            subprocess.run(["codesign", "--verify", "--deep", "--strict", str(asset)], check=True)
+            assessment = ["--type", "execute"]
+        elif asset.suffix == ".dmg":
+            subprocess.run(["codesign", "--verify", "--strict", str(asset)], check=True)
+            assessment = ["--type", "open", "--context", "context:primary-signature"]
+        elif asset.suffix == ".pkg":
+            assessment = ["--type", "install"]
+        else:
+            continue
+        subprocess.run(["xcrun", "stapler", "validate", "-q", str(asset)], check=True)
+        subprocess.run(["spctl", "--assess", *assessment, str(asset)], check=True)
+
+
 def import_public_release(tag):
     app, version = public_tag(tag)
     fields = "tagName,isDraft,isPrerelease,body,assets"
@@ -85,6 +123,7 @@ def import_public_release(tag):
             if digest != source_assets[name]["digest"]:
                 raise ValueError(f"Source asset digest mismatch for {name}")
 
+        assess_source_assets(app, directory, names)
         if "appcast.xml" in names:
             validated_appcast(app, version, source_assets, (directory / "appcast.xml").read_bytes())
         result = subprocess.run(["gh", "release", "view", tag, "--repo", REPO, "--json", fields],
@@ -117,7 +156,7 @@ def version_key(value):
     return tuple(int(part) for part in re.split(r"[.-]", value))
 
 
-def reconcile():
+def reconcile(enqueue=False):
     pages = json.loads(subprocess.check_output([
         "gh", "api", "--paginate", "--slurp", f"repos/{REPO}/releases?per_page=100"
     ]))
@@ -148,6 +187,9 @@ def reconcile():
         except ValueError:
             continue
         if app not in latest or version_key(version) > latest[app][0]:
+            if enqueue:
+                gh("workflow", "run", "release.yml", "-f", f"tag={candidate}", "-f", "import_source=true")
+                break
             import_public_release(candidate)
 
 
@@ -233,7 +275,7 @@ def sync(tag):
 
 if __name__ == "__main__":
     if sys.argv[1] == "--reconcile":
-        reconcile()
+        reconcile(enqueue="--enqueue" in sys.argv[2:])
     elif sys.argv[1] == "--import":
         import_public_release(sys.argv[2])
     else:
