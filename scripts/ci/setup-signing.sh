@@ -3,6 +3,8 @@ set -euo pipefail
 umask 077
 
 app=${GITHUB_REPOSITORY#hwajin-me/}
+mode=${SIGNING_MODE:-notarization}
+[[ "$mode" == notarization || "$mode" == app-store ]]
 sign_dir="$RUNNER_TEMP/tap-signing"
 mkdir -p "$sign_dir"
 keychain="$sign_dir/release.keychain-db"
@@ -30,7 +32,7 @@ security default-keychain -d user -s "$keychain"
 decode "$APPLE_APPLICATION_P12" "$sign_dir/application.p12"
 security import "$sign_dir/application.p12" -k "$keychain" -P "$APPLE_APPLICATION_P12_PASSWORD" \
   -T /usr/bin/codesign -T /usr/bin/xcodebuild >/dev/null
-if [[ "$app" == mugshot ]]; then
+if [[ "$mode" == notarization && "$app" == mugshot ]] || [[ "$mode" == app-store && -n "${APPLE_INSTALLER_P12:-}" ]]; then
   : "${APPLE_INSTALLER_P12:?Configure APPLE_INSTALLER_P12 for Mugshot}"
   : "${APPLE_INSTALLER_P12_PASSWORD:?Configure APPLE_INSTALLER_P12_PASSWORD for Mugshot}"
   decode "$APPLE_INSTALLER_P12" "$sign_dir/installer.p12"
@@ -39,11 +41,17 @@ if [[ "$app" == mugshot ]]; then
 fi
 security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$keychain_password" "$keychain" >/dev/null
 
-identity=$(security find-identity -v -p codesigning "$keychain" | awk -v team="($APPLE_TEAM_ID)"     '/Developer ID Application/ && index($0, team) && !identity { identity = $2 } END { print identity }')
-[[ "$identity" =~ ^[0-9A-Fa-f]{40}$ ]] || { echo "Missing Developer ID Application identity for the configured team" >&2; exit 1; }
+if [[ "$mode" == app-store ]]; then
+  identity_type='Apple Distribution|3rd Party Mac Developer Application'
+else
+  identity_type='Developer ID Application'
+fi
+identity=$(security find-identity -v -p codesigning "$keychain" | awk -v team="($APPLE_TEAM_ID)" -v type="$identity_type"     '$0 ~ type && index($0, team) && !identity { identity = $2 } END { print identity }')
+[[ "$identity" =~ ^[0-9A-Fa-f]{40}$ ]] || { echo "Missing release signing identity for the configured team and distribution method" >&2; exit 1; }
 
 api_key="$sign_dir/AuthKey_$ASC_KEY_ID.p8"
 decode "$ASC_PRIVATE_KEY" "$api_key"
+if [[ "$mode" == notarization ]]; then
 xcrun notarytool store-credentials release-ci --key "$api_key" --key-id "$ASC_KEY_ID" \
   --issuer "$ASC_ISSUER_ID" --keychain "$keychain" --validate >/dev/null
 
@@ -62,6 +70,10 @@ case "$app" in
     python3 "$GITHUB_WORKSPACE/automation/scripts/ci/install-profiles.py" "$sign_dir/profiles.zip" "$sign_dir/profiles"
     ;;
 esac
+elif [[ -n "${APPLE_PROFILES_ZIP:-}" ]]; then
+  decode "$APPLE_PROFILES_ZIP" "$sign_dir/profiles.zip"
+  python3 "$GITHUB_WORKSPACE/automation/scripts/ci/install-profiles.py" "$sign_dir/profiles.zip" "$sign_dir/profiles"
+fi
 
 {
   echo "TEAM_ID=$APPLE_TEAM_ID"

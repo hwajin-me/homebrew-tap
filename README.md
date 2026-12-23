@@ -45,3 +45,18 @@ Set these Actions secrets in each **source repository**. Values described as bas
 Use `mugshot.provisionprofile` for Mugshot's Developer ID profile. VaultPass expects `app.provisionprofile`, `ext.provisionprofile`, and `safari.provisionprofile`. Metrix and MeetingAssistant install profiles by UUID for Xcode. Keep all private keys and certificate exports outside Git. The hosted runner uses a temporary keychain and deletes its signing material after the job.
 
 A tag starts a signing job. To retry a failed signing job, use **Publish notarized macOS release** and select the existing tag. If GitHub already published the source release and only propagation failed, rerun **Update central Homebrew tap** for that tag.
+
+## Internal TestFlight CI
+
+Metrix and VaultPass also run a separate macOS and iOS TestFlight workflow on stable version tags. The runner uploads **Internal Only** builds, waits for App Store Connect to process them, copies `release-notes/<tag>.md` into **What to Test**, and associates the build with the configured internal tester group. Retrying resumes an existing internal build without uploading it again.
+
+Set these additional source-repository Actions secrets:
+
+| Secret | Value |
+| --- | --- |
+| `TESTFLIGHT_DISTRIBUTION_P12`, `TESTFLIGHT_DISTRIBUTION_PASSWORD` | Apple Distribution certificate and key as a base64 P12, and its export password |
+| `TESTFLIGHT_MAC_INSTALLER_P12`, `TESTFLIGHT_MAC_INSTALLER_PASSWORD` | Mac App Store Installer Distribution certificate and key when required by the Mac export |
+| `TESTFLIGHT_PROFILES_ZIP` | Optional base64 ZIP of App Store provisioning profiles when Xcode cannot download them automatically |
+| `TESTFLIGHT_ASC_PRIVATE_KEY`, `TESTFLIGHT_ASC_KEY_ID`, `TESTFLIGHT_ASC_ISSUER_ID` | Base64 App Store Connect team API key P8 and its key and issuer IDs. Grant access to upload builds and manage internal TestFlight. |
+
+Set Actions variables `TESTFLIGHT_APP_ID` and `TESTFLIGHT_INTERNAL_GROUP_ID` to the App Store Connect app and internal group IDs. For separate platform records, set `TESTFLIGHT_MAC_APP_ID`, `TESTFLIGHT_IOS_APP_ID`, `TESTFLIGHT_MAC_GROUP_ID`, and `TESTFLIGHT_IOS_GROUP_ID` instead. `TESTFLIGHT_NOTES_LOCALE` defaults to `en-US`. TestFlight has its own signing credentials and workflow; a TestFlight failure leaves Developer ID distribution independent.

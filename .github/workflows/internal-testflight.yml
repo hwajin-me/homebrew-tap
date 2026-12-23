@@ -1,0 +1,129 @@
+name: Publish TestFlight Internal Only
+on:
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: true
+      automation_ref:
+        type: string
+        required: true
+      mac_app_id:
+        type: string
+        required: true
+      mac_group_id:
+        type: string
+        required: true
+      ios_app_id:
+        type: string
+        required: true
+      ios_group_id:
+        type: string
+        required: true
+      notes_locale:
+        type: string
+        default: en-US
+    secrets:
+      apple_team_id:
+        required: true
+      distribution_p12:
+        required: true
+      distribution_password:
+        required: true
+      mac_installer_p12:
+        required: false
+      mac_installer_password:
+        required: false
+      app_store_profiles:
+        required: false
+      asc_private_key:
+        required: true
+      asc_key_id:
+        required: true
+      asc_issuer_id:
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: internal-testflight-${{ inputs.tag }}
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: macos-26
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: macos
+            app_id: ${{ inputs.mac_app_id }}
+            group_id: ${{ inputs.mac_group_id }}
+          - platform: ios
+            app_id: ${{ inputs.ios_app_id }}
+            group_id: ${{ inputs.ios_group_id }}
+    env:
+      RELEASE_TAG: ${{ inputs.tag }}
+      AUTOMATION_REF: ${{ inputs.automation_ref }}
+      TESTFLIGHT_APP_ID: ${{ matrix.app_id }}
+      TESTFLIGHT_INTERNAL_GROUP_ID: ${{ matrix.group_id }}
+      TESTFLIGHT_NOTES_LOCALE: ${{ inputs.notes_locale }}
+    steps:
+      - name: Validate TestFlight release scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$AUTOMATION_REF" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$TESTFLIGHT_APP_ID" =~ ^[0-9]+$ ]]
+          [[ "$TESTFLIGHT_INTERNAL_GROUP_ID" =~ ^[0-9a-fA-F-]{36}$ ]]
+          case "$GITHUB_REPOSITORY" in
+            hwajin-me/metrix) [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-[0-9]+$ ]] ;;
+            hwajin-me/vaultpass) [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] ;;
+            *) exit 1 ;;
+          esac
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+          path: source
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require a reviewed main commit and update notes
+        working-directory: source
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor HEAD refs/remotes/origin/main
+          grep -q '[^[:space:]]' "release-notes/$RELEASE_TAG.md"
+      - uses: actions/checkout@v4
+        with:
+          repository: hwajin-me/homebrew-tap
+          ref: ${{ inputs.automation_ref }}
+          path: automation
+          persist-credentials: false
+      - name: Install temporary App Store credentials
+        env:
+          SIGNING_MODE: app-store
+          APPLE_TEAM_ID: ${{ secrets.apple_team_id }}
+          APPLE_APPLICATION_P12: ${{ secrets.distribution_p12 }}
+          APPLE_APPLICATION_P12_PASSWORD: ${{ secrets.distribution_password }}
+          APPLE_INSTALLER_P12: ${{ matrix.platform == 'macos' && secrets.mac_installer_p12 || '' }}
+          APPLE_INSTALLER_P12_PASSWORD: ${{ matrix.platform == 'macos' && secrets.mac_installer_password || '' }}
+          APPLE_PROFILES_ZIP: ${{ secrets.app_store_profiles }}
+          ASC_PRIVATE_KEY: ${{ secrets.asc_private_key }}
+          ASC_KEY_ID: ${{ secrets.asc_key_id }}
+          ASC_ISSUER_ID: ${{ secrets.asc_issuer_id }}
+        run: bash automation/scripts/ci/setup-signing.sh
+      - name: Upload Internal Only build, write What to Test and grant internal access
+        working-directory: source
+        env:
+          TARGET_PLATFORM: ${{ matrix.platform }}
+        run: bash ../automation/scripts/ci/testflight-build.sh "$TARGET_PLATFORM"
+      - name: Remove temporary signing material
+        if: always()
+        shell: bash
+        run: |
+          keychain="$RUNNER_TEMP/tap-signing/release.keychain-db"
+          profiles="$RUNNER_TEMP/tap-signing/installed-profiles"
+          if [[ -f "$profiles" ]]; then
+            while IFS= read -r profile; do rm -f "$profile"; done < "$profiles"
+          fi
+          if [[ -e "$keychain" ]]; then security delete-keychain "$keychain"; fi
+          rm -rf "$RUNNER_TEMP/tap-signing" "$RUNNER_TEMP/asc-token"
