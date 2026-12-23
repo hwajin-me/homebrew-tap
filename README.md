@@ -4,8 +4,39 @@ Central distribution for Open Caffeine, Fanner, Mugshot, Metrix and VaultPass.
 
 ```sh
 brew tap hwajin-me/tap
-brew install --cask hwajin-me/tap/<app>
+brew trust --cask hwajin-me/tap/mugshot
+brew install --cask hwajin-me/tap/mugshot
 ```
+
+Replace `mugshot` with the desired cask token. Older Homebrew versions may omit the trust step.
+
+### Repair a legacy Mugshot tap
+
+If Homebrew reports a missing `Casks/mugshot.rb`, check the installed tap first.
+
+```sh
+git -C "$(brew --repository hwajin-me/tap)" remote get-url origin
+```
+
+If it points to `hwajin-me/mugshot.git`, the old checkout occupies the central tap name. Back it up and install the central tap in its place. This preserves installed apps.
+
+```sh
+(
+  set -e
+  tap="$(brew --repository hwajin-me/tap)"
+  test "$(git -C "$tap" remote get-url origin)" = https://github.com/hwajin-me/mugshot.git
+  backup="$(mktemp -d "$HOME/.brew-tap-backup.XXXXXXXX")"
+  echo "Backup directory $backup"
+  git clone https://github.com/hwajin-me/homebrew-tap.git "$backup/central"
+  test -f "$backup/central/Casks/mugshot.rb"
+  mv "$tap" "$backup/legacy"
+  mv "$backup/central" "$tap" || { mv "$backup/legacy" "$tap"; exit 1; }
+  brew trust --cask hwajin-me/tap/mugshot
+  brew info --cask hwajin-me/tap/mugshot
+)
+```
+
+For legacy Fanner and Open Caffeine installations, use the corresponding `--cask` names under `hwajin-me/tap`. A legacy migration warning may incorrectly suggest `--formula` when the checkout lacks the cask files.
 
 Release tags use `<app>-v<version>`. Upload the signed distribution asset and, for Open Caffeine and Mugshot, the corresponding signed Sparkle appcast. Mugshot also requires its signed DMG for Sparkle. Include update notes in the GitHub release body before publishing. Releases without notes fail validation. The release workflow updates the cask checksum, app update feed and versioned notes. If publication was automated with a GitHub Actions token, dispatch **Sync distribution metadata** explicitly with the published tag.
 

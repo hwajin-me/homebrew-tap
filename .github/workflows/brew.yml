@@ -1,0 +1,31 @@
+name: Verify Homebrew casks
+on:
+  push:
+    branches: [main]
+    paths: ['Casks/**', 'updates/**', '.github/workflows/brew.yml']
+  schedule:
+    - cron: '43 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: macos-26
+    timeout-minutes: 15
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+    steps:
+      - name: Load the public tap and verify release downloads
+        run: |
+          set -euo pipefail
+          brew tap hwajin-me/tap
+          tap="$(brew --repository hwajin-me/tap)"
+          git -C "$tap" checkout --detach "$GITHUB_SHA"
+          for app in fanner metrix mugshot open-caffeine vaultpass; do
+            token="hwajin-me/tap/$app"
+            test -s "$tap/Casks/$app.rb"
+            if brew help trust >/dev/null 2>&1; then brew trust --cask "$token"; fi
+            brew info --cask --json=v2 "$token" | jq -e --arg token "$token" '.casks[0].full_token == $token'
+            brew fetch --cask "$token"
+          done
+          test ! -e "$tap/Casks/meetingassistant.rb"
