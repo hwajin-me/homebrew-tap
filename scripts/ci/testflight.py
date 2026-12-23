@@ -135,10 +135,17 @@ def main():
         raise RuntimeError("App Store Connect has not finished processing this build")
     build_id = build["id"]
     localize_notes(client, build_id, locale, notes)
-    path = f"/v1/builds/{component(build_id)}/relationships/betaGroups"
-    current = client.request("GET", path)["data"]
-    if not any(group["id"] == group_id for group in current):
-        client.request("POST", path, payload={"data": [resource("betaGroups", group_id)]})
+    path = f"/v1/betaGroups/{component(group_id)}/relationships/builds"
+    current = client.request("GET", path, query={"limit": "200"})
+    while not any(item["id"] == build_id for item in current["data"]):
+        next_page = current.get("links", {}).get("next")
+        if not next_page:
+            client.request("POST", path, payload={"data": [resource("builds", build_id)]})
+            break
+        next_url = urllib.parse.urlsplit(next_page)
+        if next_url.scheme != "https" or next_url.netloc != "api.appstoreconnect.apple.com" or next_url.path != path:
+            raise ValueError("Unexpected TestFlight pagination URL")
+        current = client.request("GET", path, query=urllib.parse.parse_qsl(next_url.query))
     print(f"Internal TestFlight distribution verified for {platform} {version} ({number}).")
 
 
