@@ -1,0 +1,131 @@
+name: Build, sign and notarize macOS release
+on:
+  workflow_call:
+    inputs:
+      tag:
+        required: true
+        type: string
+    secrets:
+      APPLE_TEAM_ID:
+        required: true
+      APPLE_APPLICATION_P12:
+        required: true
+      APPLE_APPLICATION_P12_PASSWORD:
+        required: true
+      APPLE_INSTALLER_P12:
+        required: false
+      APPLE_INSTALLER_P12_PASSWORD:
+        required: false
+      ASC_PRIVATE_KEY:
+        required: true
+      ASC_KEY_ID:
+        required: true
+      ASC_ISSUER_ID:
+        required: true
+      APPLE_PROFILES_ZIP:
+        required: false
+      APPLE_SPARKLE_PRIVATE_KEY:
+        required: false
+      TAP_DISPATCH_TOKEN:
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: notarized-macos-release
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 90
+    env:
+      RELEASE_TAG: ${{ inputs.tag }}
+    steps:
+      - name: Validate release scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$GITHUB_REPOSITORY" in
+            hwajin-me/metrix)
+              [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-[0-9]+$ ]]
+              ;;
+            hwajin-me/open-caffeine|hwajin-me/fanner|hwajin-me/mugshot|hwajin-me/meetingassistant|hwajin-me/vaultpass)
+              [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+              ;;
+            *) exit 1 ;;
+          esac
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+          path: source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: hwajin-me/homebrew-tap
+          ref: main
+          path: automation
+          persist-credentials: false
+      - name: Check release notes and install build tools
+        working-directory: source
+        run: |
+          set -euo pipefail
+          [[ -f "release-notes/$RELEASE_TAG.md" ]]
+          grep -q '[^[:space:]]' "release-notes/$RELEASE_TAG.md"
+          case "$GITHUB_REPOSITORY" in
+            hwajin-me/open-caffeine) brew install xcodegen ;;
+            hwajin-me/fanner|hwajin-me/meetingassistant) brew install xcodegen create-dmg ;;
+          esac
+      - name: Install signing and notarization secrets
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_APPLICATION_P12: ${{ secrets.APPLE_APPLICATION_P12 }}
+          APPLE_APPLICATION_P12_PASSWORD: ${{ secrets.APPLE_APPLICATION_P12_PASSWORD }}
+          APPLE_INSTALLER_P12: ${{ secrets.APPLE_INSTALLER_P12 }}
+          APPLE_INSTALLER_P12_PASSWORD: ${{ secrets.APPLE_INSTALLER_P12_PASSWORD }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          APPLE_PROFILES_ZIP: ${{ secrets.APPLE_PROFILES_ZIP }}
+          APPLE_SPARKLE_PRIVATE_KEY: ${{ secrets.APPLE_SPARKLE_PRIVATE_KEY }}
+        run: bash automation/scripts/ci/setup-signing.sh
+      - name: Build, sign, notarize and verify
+        working-directory: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash ../automation/scripts/ci/build-macos-release.sh
+      - name: Publish signed assets to their source repository
+        working-directory: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_REPOSITORY" == hwajin-me/meetingassistant ]]; then
+            [[ "$(gh repo view "$GITHUB_REPOSITORY" --json visibility --jq .visibility)" == PRIVATE ]]
+          else
+            [[ "$(gh repo view "$GITHUB_REPOSITORY" --json visibility --jq .visibility)" == PUBLIC ]]
+          fi
+          gh release create "$RELEASE_TAG" "$RUNNER_TEMP"/release-assets/* \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --latest \
+            --title "${GITHUB_REPOSITORY##*/} ${RELEASE_TAG#v}" \
+            --notes-file "release-notes/$RELEASE_TAG.md"
+      - name: Propagate the release to the central tap
+        working-directory: source
+        env:
+          GH_TOKEN: ${{ secrets.TAP_DISPATCH_TOKEN }}
+        run: |
+          set -euo pipefail
+          tagged_app="${GITHUB_REPOSITORY##*/}-$RELEASE_TAG"
+          if [[ "$GITHUB_REPOSITORY" == hwajin-me/meetingassistant ]]; then
+            jq -n --arg tag "$tagged_app" --rawfile notes "release-notes/$RELEASE_TAG.md" \
+              '{tag: $tag, private_notes: $notes}' |
+              gh workflow run release.yml --repo hwajin-me/homebrew-tap --json
+          else
+            gh workflow run release.yml --repo hwajin-me/homebrew-tap \
+              -f "tag=$tagged_app" -f import_source=true
+          fi
+      - name: Remove temporary signing material
+        if: always()
+        shell: bash
+        run: |
+          keychain="$RUNNER_TEMP/tap-signing/release.keychain-db"
+          if [[ -e "$keychain" ]]; then security delete-keychain "$keychain"; fi
+          rm -rf "$RUNNER_TEMP/tap-signing"

@@ -25,3 +25,23 @@ MeetingAssistant downloads remain private. The central manifest at `updates/meet
 A source repository's **Update central Homebrew tap** workflow can request immediate import and metadata refresh. Set its `TAP_DISPATCH_TOKEN` Actions secret to a fine-grained token limited to `homebrew-tap` with Actions write permission. The central scheduled workflow also checks public source releases. Publish the signed assets with the stable source release using the filenames defined in `scripts/sync-release.py`.
 
 MeetingAssistant's source workflow verifies the private release and dispatches only the version and release notes. Include only notes approved for the public changelog. The central workflow rejects download links in private release notes and never reads or uploads the private release files.
+
+## Build and notarize a tagged version
+
+Commit the version and a nonempty `release-notes/v<version>.md` in the app's source repository, then push the matching stable tag. All six repositories run the shared macOS release workflow from the tag. Metrix uses `v<version>-<signed Mac build>`; reserve the same build in `MAC_BUILD_BASE` and `BUILD_NUMBER` before tagging. The release stays in its source repository and dispatches the central import. MeetingAssistant dispatches the version and approved update notes only.
+
+Set these Actions secrets in each **source repository**. Values described as base64 are the encoded file bytes.
+
+| Secret | Value |
+| --- | --- |
+| `APPLE_TEAM_ID` | Apple Developer team ID |
+| `APPLE_APPLICATION_P12`, `APPLE_APPLICATION_P12_PASSWORD` | Developer ID Application certificate and private key exported as a base64 P12, and its export password |
+| `ASC_PRIVATE_KEY`, `ASC_KEY_ID`, `ASC_ISSUER_ID` | Base64 App Store Connect team API key P8, key ID, and issuer ID. The key must be authorized for notarization and any Xcode provisioning the app needs. |
+| `TAP_DISPATCH_TOKEN` | Fine-grained GitHub token scoped to this tap with **Actions: Write** |
+| `APPLE_SPARKLE_PRIVATE_KEY` | For Open Caffeine, Mugshot, and MeetingAssistant, the base64 export of the **existing** Sparkle private key. The workflow verifies the signature with the public key in the signed bundle. |
+| `APPLE_INSTALLER_P12`, `APPLE_INSTALLER_P12_PASSWORD` | Mugshot's Developer ID Installer P12 and its export password |
+| `APPLE_PROFILES_ZIP` | Base64 ZIP of the Apple provisioning profiles for Metrix, MeetingAssistant, Mugshot, and VaultPass |
+
+Use `mugshot.provisionprofile` for Mugshot's Developer ID profile. VaultPass expects `app.provisionprofile`, `ext.provisionprofile`, and `safari.provisionprofile`. Metrix and MeetingAssistant install profiles by UUID for Xcode. Keep all private keys and certificate exports outside Git. The hosted runner uses a temporary keychain and deletes its signing material after the job.
+
+A tag starts a signing job. To retry a failed signing job, use **Publish notarized macOS release** and select the existing tag. If GitHub already published the source release and only propagation failed, rerun **Update central Homebrew tap** for that tag.
