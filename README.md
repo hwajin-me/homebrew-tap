@@ -28,7 +28,7 @@ MeetingAssistant's source workflow verifies the private release and dispatches o
 
 ## Build and notarize a tagged version
 
-Commit the version and a nonempty `release-notes/v<version>.md` in the app's source repository, then push the matching stable tag. All six repositories run the shared macOS release workflow from the tag. Metrix uses `v<version>-<signed Mac build>`; reserve the same build in `MAC_BUILD_BASE` and `BUILD_NUMBER` before tagging. The release stays in its source repository and dispatches the central import. MeetingAssistant dispatches the version and approved update notes only.
+Commit the version and a nonempty `release-notes/v<version>.md` in the app's source repository, then push the matching stable tag. All six repositories run a pinned revision of the shared macOS release workflow. The tag must point to a commit reachable from the source repository’s main branch. Metrix uses `v<version>-<signed Mac build>`; reserve the same build in `MAC_BUILD_BASE` and `BUILD_NUMBER` before tagging. The release stays in its source repository and dispatches the central import. MeetingAssistant dispatches the version and approved update notes only.
 
 Set these Actions secrets in each **source repository**. Values described as base64 are the encoded file bytes.
 

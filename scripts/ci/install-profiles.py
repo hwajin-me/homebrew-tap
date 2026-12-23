@@ -29,7 +29,14 @@ with zipfile.ZipFile(archive) as source:
         plist = subprocess.check_output(["security", "cms", "-D", "-i", str(target)])
         identifier = str(uuid.UUID(plistlib.loads(plist)["UUID"]))
         for directory in profile_dirs:
-            shutil.copyfile(target, directory / f"{identifier}{extension}")
+            installed = directory / f"{identifier}{extension}"
+            if installed.exists():
+                if installed.read_bytes() != target.read_bytes():
+                    raise SystemExit("Installed provisioning profile differs from the release profile")
+                continue
+            shutil.copyfile(target, installed)
+            with (destination.parent / "installed-profiles").open("a") as registry:
+                registry.write(f"{installed}\n")
 
 if not any(destination.iterdir()):
     raise SystemExit("No provisioning profiles found")

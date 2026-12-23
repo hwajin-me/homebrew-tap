@@ -5,6 +5,9 @@ on:
       tag:
         required: true
         type: string
+      automation_ref:
+        required: true
+        type: string
     secrets:
       APPLE_TEAM_ID:
         required: true
@@ -39,11 +42,13 @@ jobs:
     timeout-minutes: 90
     env:
       RELEASE_TAG: ${{ inputs.tag }}
+      AUTOMATION_REF: ${{ inputs.automation_ref }}
     steps:
       - name: Validate release scope
         shell: bash
         run: |
           set -euo pipefail
+          [[ "$AUTOMATION_REF" =~ ^[a-f0-9]{40}$ ]]
           case "$GITHUB_REPOSITORY" in
             hwajin-me/metrix)
               [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-[0-9]+$ ]]
@@ -57,14 +62,33 @@ jobs:
         with:
           ref: refs/tags/${{ inputs.tag }}
           path: source
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
           repository: hwajin-me/homebrew-tap
-          ref: main
+          ref: ${{ inputs.automation_ref }}
           path: automation
           persist-credentials: false
+      - name: Confirm the tag is on main and check existing publication
+        id: check
+        working-directory: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DISPATCH_TOKEN: ${{ secrets.TAP_DISPATCH_TOKEN }}
+        run: |
+          set -euo pipefail
+          : "${DISPATCH_TOKEN:?Configure TAP_DISPATCH_TOKEN before publishing}"
+          git merge-base --is-ancestor HEAD refs/remotes/origin/main
+          if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
+            --json isDraft,isPrerelease --jq '(.isDraft or .isPrerelease) | not' > "$RUNNER_TEMP/published-release"; then
+            [[ "$(cat "$RUNNER_TEMP/published-release")" == true ]]
+            echo "published=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "published=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: Check release notes and install build tools
+        if: steps.check.outputs.published == 'false'
         working-directory: source
         run: |
           set -euo pipefail
@@ -75,6 +99,7 @@ jobs:
             hwajin-me/fanner|hwajin-me/meetingassistant) brew install xcodegen create-dmg ;;
           esac
       - name: Install signing and notarization secrets
+        if: steps.check.outputs.published == 'false'
         env:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
           APPLE_APPLICATION_P12: ${{ secrets.APPLE_APPLICATION_P12 }}
@@ -88,11 +113,13 @@ jobs:
           APPLE_SPARKLE_PRIVATE_KEY: ${{ secrets.APPLE_SPARKLE_PRIVATE_KEY }}
         run: bash automation/scripts/ci/setup-signing.sh
       - name: Build, sign, notarize and verify
+        if: steps.check.outputs.published == 'false'
         working-directory: source
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash ../automation/scripts/ci/build-macos-release.sh
       - name: Publish signed assets to their source repository
+        if: steps.check.outputs.published == 'false'
         working-directory: source
         env:
           GH_TOKEN: ${{ github.token }}
@@ -111,11 +138,13 @@ jobs:
         working-directory: source
         env:
           GH_TOKEN: ${{ secrets.TAP_DISPATCH_TOKEN }}
+          SOURCE_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           tagged_app="${GITHUB_REPOSITORY##*/}-$RELEASE_TAG"
           if [[ "$GITHUB_REPOSITORY" == hwajin-me/meetingassistant ]]; then
-            jq -n --arg tag "$tagged_app" --rawfile notes "release-notes/$RELEASE_TAG.md" \
+            notes=$(GH_TOKEN="$SOURCE_TOKEN" gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json body --jq .body)
+            jq -n --arg tag "$tagged_app" --arg notes "$notes" \
               '{tag: $tag, private_notes: $notes}' |
               gh workflow run release.yml --repo hwajin-me/homebrew-tap --json
           else
@@ -127,5 +156,9 @@ jobs:
         shell: bash
         run: |
           keychain="$RUNNER_TEMP/tap-signing/release.keychain-db"
+          paths="$RUNNER_TEMP/tap-signing/installed-profiles"
+          if [[ -f "$paths" ]]; then
+            while IFS= read -r profile; do rm -f "$profile"; done < "$paths"
+          fi
           if [[ -e "$keychain" ]]; then security delete-keychain "$keychain"; fi
           rm -rf "$RUNNER_TEMP/tap-signing"
