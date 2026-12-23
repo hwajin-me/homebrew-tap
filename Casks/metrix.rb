@@ -8,7 +8,11 @@ cask "metrix" do
   homepage "https://github.com/hwajin-me/metrix"
 
   depends_on arch: :arm64
-  depends_on macos: ">= 26.5"
+  depends_on macos: :tahoe
+
+  preflight do
+    raise Cask::CaskError, "Metrix requires macOS 26.5 or later." if MacOS.version < MacOSVersion.new("26.5")
+  end
 
   app "Metrix.app"
 end
