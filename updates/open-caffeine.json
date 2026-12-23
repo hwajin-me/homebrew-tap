@@ -1,16 +1,16 @@
 {
-  "tag_name": "v1.8.6",
-  "name": "open-caffeine-v1.8.6",
-  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/open-caffeine-v1.8.6",
-  "body": "Display preference changes now apply while menus are open. If macOS rejects a change, Open Caffeine preserves the previous sleep protection and retries with increasing delays.\n\n- The menu and profile editor show when screen saver prevention overrides the profile.\n- If input monitoring stops while dimmed, Open Caffeine switches to system input counters to help restore brightness on the next key press.\n\nSigned and notarized for macOS. Closed-lid and manual lock behavior is unchanged.",
+  "tag_name": "v1.8.7",
+  "name": "open-caffeine-v1.8.7",
+  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/open-caffeine-v1.8.7",
+  "body": "Automatic and manual update checks use the central signed Sparkle feed.\n",
   "draft": false,
   "prerelease": false,
   "assets": [
     {
-      "name": "Open-Caffeine-1.8.6.zip",
-      "size": 5758515,
-      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/open-caffeine-v1.8.6/Open-Caffeine-1.8.6.zip",
-      "digest": "sha256:1636188388c168edee795b36e3e0e21d91f6fde066b082a9065af2b983ec3c32"
+      "name": "Open-Caffeine-1.8.7.zip",
+      "size": 5758547,
+      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/open-caffeine-v1.8.7/Open-Caffeine-1.8.7.zip",
+      "digest": "sha256:bd3095d2502bdf7ebbed8334a420a62a1f8cdce2042f56bfb5ed71e119c59fb6"
     }
   ]
 }
