@@ -11,4 +11,6 @@ Release tags use `<app>-v<version>`. Upload the signed distribution asset and, f
 
 MeetingAssistant is distributed privately. Only its version is tracked in `updates/meetingassistant.json`.
 
-Source repositories can request a metadata refresh through their **Update central Homebrew tap** workflow. Set the `TAP_DISPATCH_TOKEN` Actions secret in each source repository to a fine-grained token limited to `homebrew-tap` with Actions write permission. A public app's signed assets must already be available on its central release. For MeetingAssistant the source workflow verifies the private release and sends only the stable version tag.
+A source repository's **Update central Homebrew tap** workflow can request immediate import and metadata refresh. Set its `TAP_DISPATCH_TOKEN` Actions secret to a fine-grained token limited to `homebrew-tap` with Actions write permission. The central scheduled workflow also checks public source releases. Publish the signed assets with the stable source release using the filenames defined in `scripts/sync-release.py`.
+
+MeetingAssistant's source workflow verifies the private release and dispatches only the version and release notes. Include only notes approved for the public changelog. The central workflow rejects download links in private release notes and never reads or uploads the private release files.

@@ -117,6 +117,19 @@ def reconcile():
     for _, tag in latest.values():
         sync(tag)
 
+    # Public repositories need no cross-repository secret for eventual delivery.
+    for app in ASSETS:
+        source_tag = subprocess.check_output([
+            "gh", "api", f"repos/hwajin-me/{app}/releases/latest", "--jq", ".tag_name"
+        ], text=True).strip()
+        candidate = f"{app}-{source_tag}"
+        try:
+            _, version = public_tag(candidate)
+        except ValueError:
+            continue
+        if app not in latest or version_key(version) > latest[app][0]:
+            import_public_release(candidate)
+
 
 def sync(tag):
     app, version = public_tag(tag)
