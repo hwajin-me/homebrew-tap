@@ -1,4 +1,4 @@
 {
-  "tag_name": "v1.5.1",
-  "body": "Check the central version manifest automatically or on demand. Open the private release in your browser or download the signed installer in the app with GitHub access."
+  "tag_name": "v1.5.2",
+  "body": "- Camera-off tiles and chat now share participant colors and initials. The final row of the camera grid is centered, and short conversations start just below search on macOS 15 and later.\n- Assistant separates the answer from the question field and shows a clear keyboard focus ring.\n- New Meeting uses color-coded cards with improved dark mode contrast."
 }
