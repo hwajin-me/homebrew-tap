@@ -23,6 +23,31 @@ def gh(*args):
     return subprocess.check_output(["gh", *args, "--repo", REPO])
 
 
+def version_key(value):
+    return tuple(int(part) for part in re.split(r"[.-]", value))
+
+
+def reconcile():
+    pages = json.loads(subprocess.check_output([
+        "gh", "api", "--paginate", "--slurp", f"repos/{REPO}/releases?per_page=100"
+    ]))
+    latest = {}
+    for page in pages:
+        for release in page:
+            if release["draft"] or release["prerelease"]:
+                continue
+            tag = release["tag_name"]
+            app, _, version = tag.rpartition("-v")
+            if app not in ASSETS or not re.fullmatch(
+                r"[0-9]+\.[0-9]+\.[0-9]+" + (r"-[0-9]+" if app == "metrix" else ""), version
+            ):
+                continue
+            if app not in latest or version_key(version) > latest[app][0]:
+                latest[app] = (version_key(version), tag)
+    for _, tag in latest.values():
+        sync(tag)
+
+
 def sync(tag):
     app, separator, version = tag.rpartition("-v")
     if not separator or app not in ASSETS or not re.fullmatch(
@@ -47,8 +72,6 @@ def sync(tag):
     current = re.search(r'^  version "([0-9.-]+)"$', source, flags=re.M)
     if current is None:
         raise ValueError(f"Missing version in {cask}")
-    def version_key(value):
-        return tuple(int(part) for part in re.split(r"[.-]", value))
     if version_key(version) < version_key(current[1]):
         raise ValueError(f"{tag} would downgrade {app} from {current[1]}")
     for key, value in (("version", version), ("sha256", digest.split(":")[1])):
@@ -94,4 +117,7 @@ def sync(tag):
 
 
 if __name__ == "__main__":
-    sync(sys.argv[1])
+    if sys.argv[1] == "--reconcile":
+        reconcile()
+    else:
+        sync(sys.argv[1])

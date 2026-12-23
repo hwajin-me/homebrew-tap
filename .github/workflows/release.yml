@@ -1,5 +1,7 @@
 name: Sync distribution metadata
 on:
+  schedule:
+    - cron: '17 * * * *'
   release:
     types: [published]
   workflow_dispatch:
@@ -24,7 +26,9 @@ jobs:
         with:
           ref: ${{ github.event.repository.default_branch }}
       - run: |
-          if [[ "$RELEASE_TAG" =~ ^meetingassistant-(v[0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
+          if [[ -z "$RELEASE_TAG" ]]; then
+            python3 scripts/sync-release.py --reconcile
+          elif [[ "$RELEASE_TAG" =~ ^meetingassistant-(v[0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
             python3 scripts/record-private-version.py "${BASH_REMATCH[1]}"
           else
             python3 scripts/sync-release.py "$RELEASE_TAG"
@@ -35,6 +39,6 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add Casks updates release-notes
           if ! git diff --cached --quiet; then
-            git commit -m "Sync $RELEASE_TAG distribution"
+            git commit -m "Sync ${RELEASE_TAG:-published} distribution metadata"
             git push
           fi
