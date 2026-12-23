@@ -3,16 +3,16 @@
     <channel>
         <title>Mugshot</title>
         <item>
-            <title>2.0.6</title>
-            <pubDate>Wed, 23 Dec 2026 17:25:59 +0900</pubDate>
-            <sparkle:version>107</sparkle:version>
-            <sparkle:shortVersionString>2.0.6</sparkle:shortVersionString>
+            <title>2.0.7</title>
+            <pubDate>Thu, 24 Dec 2026 02:12:10 +0900</pubDate>
+            <sparkle:version>108</sparkle:version>
+            <sparkle:shortVersionString>2.0.7</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <enclosure url="https://github.com/hwajin-me/homebrew-tap/releases/download/mugshot-v2.0.6/Mugshot.dmg" length="39883976" type="application/octet-stream" sparkle:edSignature="kaHIjC2Pgb7NTZlE2LqFaNU+Tb5rjoB7l3QnrP+qdbcK4O0bePs3Ok65Q2gC+vZWeoQ1V8/hVL0afiXWa8KGCg==" />
-        <description>&lt;pre&gt;- Keep Mugshot first by default and add an option to run an existing pam_reattach rule first.
-- Recognize administrator prompts for the System keychain, preserve user input and leave Allow or Deny to the user.
-- Improve recovery after interrupted installation or removal and report incomplete cleanup.
-- Reduce repeated checks in Settings and speed up processing of fragmented enrollment frames.&lt;/pre&gt;</description></item>
+            <enclosure url="https://github.com/hwajin-me/homebrew-tap/releases/download/mugshot-v2.0.7/Mugshot.dmg" length="39998419" type="application/octet-stream" sparkle:edSignature="YkUz3/RSl4c632R9TGI+tPbRjSKP7DO4xqY1hZJTk/iwW3VeVqio47ahNAcfOgPaWHNTS20rOveWzF4czYJPCg==" />
+        <description>&lt;pre&gt;- Find settings from the sidebar using English or Korean search terms.
+- Keep the last camera ready after a scan based on power, charging state, saved places, Mac, camera name or specific device. Existing plugged-in settings keep their original behavior.
+- Start quietly at login. Reopen Mugshot or use the menu bar to show settings.
+- Identify the safety guard and authentication components as part of Mugshot in macOS. Install the signed package to refresh the system components.&lt;/pre&gt;</description></item>
     </channel>
 </rss>

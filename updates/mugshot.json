@@ -1,16 +1,16 @@
 {
-  "tag_name": "v2.0.6",
-  "name": "mugshot-v2.0.6",
-  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/mugshot-v2.0.6",
-  "body": "- Keep Mugshot first by default and add an option to run an existing pam_reattach rule first.\n- Recognize administrator prompts for the System keychain, preserve user input and leave Allow or Deny to the user.\n- Improve recovery after interrupted installation or removal and report incomplete cleanup.\n- Reduce repeated checks in Settings and speed up processing of fragmented enrollment frames.",
+  "tag_name": "v2.0.7",
+  "name": "mugshot-v2.0.7",
+  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/mugshot-v2.0.7",
+  "body": "- Find settings from the sidebar using English or Korean search terms.\n- Keep the last camera ready after a scan based on power, charging state, saved places, Mac, camera name or specific device. Existing plugged-in settings keep their original behavior.\n- Start quietly at login. Reopen Mugshot or use the menu bar to show settings.\n- Identify the safety guard and authentication components as part of Mugshot in macOS. Install the signed package to refresh the system components.",
   "draft": false,
   "prerelease": false,
   "assets": [
     {
       "name": "Mugshot.pkg",
-      "size": 40433813,
-      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/mugshot-v2.0.6/Mugshot.pkg",
-      "digest": "sha256:cba22023a5f507ca7174b2632b8fa4304f92b77a0eedd045de50eada95db53a4"
+      "size": 40527058,
+      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/mugshot-v2.0.7/Mugshot.pkg",
+      "digest": "sha256:acc7670a941da9e25bdece2b402432b80ee23a1f5d8052c714ade40e3a1462f9"
     }
   ]
 }
