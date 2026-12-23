@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>Open Caffeine</title>
+        <item>
+            <title>1.8.6</title>
+            <pubDate>Tue, 22 Dec 2026 15:27:22 +0900</pubDate>
+            <sparkle:version>34</sparkle:version>
+            <sparkle:shortVersionString>1.8.6</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://github.com/hwajin-me/homebrew-tap/releases/download/open-caffeine-v1.8.6/Open-Caffeine-1.8.6.zip" length="5758515" type="application/octet-stream" sparkle:edSignature="K5QvzsEZTRzeIi8gUduQ5Wu4oklhFwXhziVZ768m10i/3C4CZrObmweVz9cnrMWO7TvzZNgMxSiqumyVs5EXAA==" />
+        </item>
+    </channel>
+</rss>

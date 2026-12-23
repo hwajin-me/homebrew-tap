@@ -1,0 +1,16 @@
+{
+  "tag_name": "v1.0.2-37",
+  "name": "metrix-v1.0.2-37",
+  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/metrix-v1.0.2-37",
+  "body": "**Full Changelog**: https://github.com/hwajin-me/metrix/commits/v1.0.2-37",
+  "draft": false,
+  "prerelease": false,
+  "assets": [
+    {
+      "name": "Metrix-1.0.2-37.zip",
+      "size": 82297703,
+      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/metrix-v1.0.2-37/Metrix-1.0.2-37.zip",
+      "digest": "sha256:aa8aa1b8cbb791cb21730c79f6890b5379db4d6591c4ba56e8658c1e4ff9342b"
+    }
+  ]
+}

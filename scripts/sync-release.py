@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""Refresh one app from a published release in the central distribution repository."""
+import json
+import re
+import subprocess
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+REPO = "hwajin-me/homebrew-tap"
+ASSETS = {
+    "open-caffeine": "Open-Caffeine-{version}.zip",
+    "fanner": "Fanner.dmg",
+    "mugshot": "Mugshot.pkg",
+    "metrix": "Metrix-{version}.zip",
+    "vaultpass": "VaultPass-{version}.zip",
+}
+SPARKLE = "{http://www.andymatuschak.org/xml-namespaces/sparkle}"
+
+
+def gh(*args):
+    return subprocess.check_output(["gh", *args, "--repo", REPO])
+
+
+def sync(tag):
+    app, separator, version = tag.rpartition("-v")
+    if not separator or app not in ASSETS or not re.fullmatch(
+        r"[0-9]+\.[0-9]+\.[0-9]+" + (r"-[0-9]+" if app == "metrix" else ""), version
+    ):
+        raise ValueError(f"Unsupported distribution tag: {tag}")
+    release = json.loads(gh("release", "view", tag, "--json",
+                            "tagName,isDraft,isPrerelease,body,assets,url"))
+    if release["tagName"] != tag or release["isDraft"] or release["isPrerelease"]:
+        raise ValueError(f"{tag} must be a published stable release")
+    filename = ASSETS[app].format(version=version)
+    assets = {asset["name"]: asset for asset in release["assets"]}
+    asset = assets[filename]
+    digest = asset["digest"]
+    if not re.fullmatch(r"sha256:[0-9a-f]{64}", digest or ""):
+        raise ValueError(f"GitHub has no SHA-256 for {filename}")
+    url = f"https://github.com/{REPO}/releases/download/{tag}/{filename}"
+    if asset["url"] != url:
+        raise ValueError(f"Unexpected download URL: {asset['url']}")
+    cask = ROOT / "Casks" / f"{app}.rb"
+    source = cask.read_text()
+    current = re.search(r'^  version "([0-9.-]+)"$', source, flags=re.M)
+    if current is None:
+        raise ValueError(f"Missing version in {cask}")
+    def version_key(value):
+        return tuple(int(part) for part in re.split(r"[.-]", value))
+    if version_key(version) < version_key(current[1]):
+        raise ValueError(f"{tag} would downgrade {app} from {current[1]}")
+    for key, value in (("version", version), ("sha256", digest.split(":")[1])):
+        source, count = re.subn(rf'^  {key} "[^"]+"$', f'  {key} "{value}"', source, flags=re.M)
+        if count != 1:
+            raise ValueError(f"Expected one {key} in {cask}")
+    metadata = {
+        "tag_name": f"v{version}", "name": tag, "html_url": release["url"],
+        "body": release["body"], "draft": False, "prerelease": False,
+        "assets": [{"name": filename, "size": asset["size"],
+                    "browser_download_url": url, "digest": digest}],
+    }
+    feed = None
+    if app in {"open-caffeine", "mugshot"}:
+        feed = ET.fromstring(gh("release", "download", tag, "-p", "appcast.xml", "-O", "-"))
+        channel = feed.find("channel")
+        valid = False
+        for item in channel.findall("item"):
+            enclosure = item.find("enclosure")
+            if enclosure is None or enclosure.get("url", "").rsplit("/", 1)[-1] not in (
+                filename, "Mugshot.dmg" if app == "mugshot" else filename
+            ) or item.findtext(f"{SPARKLE}shortVersionString") != version:
+                channel.remove(item)
+                continue
+            signed_name = enclosure.get("url").rsplit("/", 1)[-1]
+            signed_asset = assets[signed_name]
+            if (enclosure.get("length") != str(signed_asset["size"])
+                    or not enclosure.get(f"{SPARKLE}edSignature")):
+                raise ValueError(f"Appcast does not match {signed_name}")
+            enclosure.set("url", f"https://github.com/{REPO}/releases/download/{tag}/{signed_name}")
+            valid = True
+        if not valid:
+            raise ValueError(f"No signed appcast item for {tag}")
+    cask.write_text(source)
+    (ROOT / "updates" / f"{app}.json").write_text(json.dumps(metadata, indent=2) + "\n")
+    notes = ROOT / "release-notes" / app
+    notes.mkdir(exist_ok=True)
+    (notes / f"{version}.md").write_text(f"# {tag}\n\n{(release['body'] or '').rstrip()}\n")
+    if feed is not None:
+        ET.register_namespace("sparkle", SPARKLE[1:-1])
+        ET.ElementTree(feed).write(ROOT / "updates" / f"{app}.xml",
+                                   encoding="utf-8", xml_declaration=True)
+
+
+if __name__ == "__main__":
+    sync(sys.argv[1])

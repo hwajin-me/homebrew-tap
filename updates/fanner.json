@@ -1,0 +1,16 @@
+{
+  "tag_name": "v2.7.1",
+  "name": "fanner-v2.7.1",
+  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/fanner-v2.7.1",
+  "body": "**Full Changelog**: https://github.com/hwajin-me/fanner/compare/v2.7.0...v2.7.1",
+  "draft": false,
+  "prerelease": false,
+  "assets": [
+    {
+      "name": "Fanner.dmg",
+      "size": 3949073,
+      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/fanner-v2.7.1/Fanner.dmg",
+      "digest": "sha256:7ba17aa609a3fc4906c5803598bbe083bc5242b8df1246c21932444210b21729"
+    }
+  ]
+}

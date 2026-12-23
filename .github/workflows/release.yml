@@ -1,0 +1,36 @@
+name: Sync distribution metadata
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published distribution tag
+        required: true
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: distribution-metadata
+jobs:
+  sync:
+    if: ${{ !github.event.release.prerelease }}
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - run: |
+          python3 scripts/sync-release.py "$RELEASE_TAG"
+          for cask in Casks/*.rb; do ruby -c "$cask"; done
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add Casks updates release-notes
+          if ! git diff --cached --quiet; then
+            git commit -m "Sync $RELEASE_TAG distribution"
+            git push
+          fi

@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>Mugshot</title>
+        <item>
+            <title>2.0.4</title>
+            <pubDate>Wed, 23 Dec 2026 16:22:44 +0900</pubDate>
+            <sparkle:version>105</sparkle:version>
+            <sparkle:shortVersionString>2.0.4</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <enclosure url="https://github.com/hwajin-me/homebrew-tap/releases/download/mugshot-v2.0.4/Mugshot.dmg" length="39823223" type="application/octet-stream" sparkle:edSignature="3Nuf568H2LTYYZXODD7SkwTW22oC8GDacQrZ5Vd9BsBHacp2iM6kkpZPgqGVgL84PTbe1GOEBbisgWSHSAWYDw==" />
+        </item>
+    </channel>
+</rss>
