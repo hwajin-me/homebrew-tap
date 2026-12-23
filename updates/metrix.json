@@ -1,16 +1,16 @@
 {
-  "tag_name": "v1.0.2-37",
-  "name": "metrix-v1.0.2-37",
-  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/metrix-v1.0.2-37",
-  "body": "**Full Changelog**: https://github.com/hwajin-me/metrix/commits/v1.0.2-37",
+  "tag_name": "v1.0.3-20261217104028",
+  "name": "metrix-v1.0.3-20261217104028",
+  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/metrix-v1.0.3-20261217104028",
+  "body": "Metrix checks the central update feed automatically and on demand. The update prompt opens the signed macOS release.\n",
   "draft": false,
   "prerelease": false,
   "assets": [
     {
-      "name": "Metrix-1.0.2-37.zip",
-      "size": 82297703,
-      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/metrix-v1.0.2-37/Metrix-1.0.2-37.zip",
-      "digest": "sha256:aa8aa1b8cbb791cb21730c79f6890b5379db4d6591c4ba56e8658c1e4ff9342b"
+      "name": "Metrix-1.0.3-20261217104028.zip",
+      "size": 82218493,
+      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/metrix-v1.0.3-20261217104028/Metrix-1.0.3-20261217104028.zip",
+      "digest": "sha256:4dfa9737f08a7678dbca608690431685aee4e1b01b58e3b5cf6ed61335ab2f7f"
     }
   ]
 }
