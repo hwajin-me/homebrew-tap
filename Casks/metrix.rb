@@ -4,7 +4,7 @@ cask "metrix" do
 
   url "https://github.com/hwajin-me/homebrew-tap/releases/download/metrix-v#{version}/Metrix-#{version}.zip"
   name "Metrix"
-  desc "System metrics for macOS"
+  desc "Matrix client for macOS"
   homepage "https://github.com/hwajin-me/metrix"
 
   depends_on arch: :arm64
