@@ -67,6 +67,8 @@ def import_public_release(tag):
             if digest != source_assets[name]["digest"]:
                 raise ValueError(f"Source asset digest mismatch for {name}")
 
+        if "appcast.xml" in names:
+            validated_appcast(app, version, source_assets, (directory / "appcast.xml").read_bytes())
         result = subprocess.run(["gh", "release", "view", tag, "--repo", REPO, "--json", fields],
                                 capture_output=True)
         if result.returncode:
@@ -131,6 +133,31 @@ def reconcile():
             import_public_release(candidate)
 
 
+def validated_appcast(app, version, assets, data):
+    tag = f"{app}-v{version}"
+    filename = ASSETS[app].format(version=version)
+    feed = ET.fromstring(data)
+    channel = feed.find("channel")
+    valid = False
+    for item in channel.findall("item"):
+        enclosure = item.find("enclosure")
+        if enclosure is None or enclosure.get("url", "").rsplit("/", 1)[-1] not in (
+            filename, "Mugshot.dmg" if app == "mugshot" else filename
+        ) or item.findtext(f"{SPARKLE}shortVersionString") != version:
+            channel.remove(item)
+            continue
+        signed_name = enclosure.get("url").rsplit("/", 1)[-1]
+        signed_asset = assets[signed_name]
+        if (enclosure.get("length") != str(signed_asset["size"])
+                or not enclosure.get(f"{SPARKLE}edSignature")):
+            raise ValueError(f"Appcast does not match {signed_name}")
+        enclosure.set("url", f"https://github.com/{REPO}/releases/download/{tag}/{signed_name}")
+        valid = True
+    if not valid:
+        raise ValueError(f"No signed appcast item for {tag}")
+    return feed
+
+
 def sync(tag):
     app, version = public_tag(tag)
     release = json.loads(gh("release", "view", tag, "--json",
@@ -165,25 +192,9 @@ def sync(tag):
     }
     feed = None
     if app in {"open-caffeine", "mugshot"}:
-        feed = ET.fromstring(gh("release", "download", tag, "-p", "appcast.xml", "-O", "-"))
-        channel = feed.find("channel")
-        valid = False
-        for item in channel.findall("item"):
-            enclosure = item.find("enclosure")
-            if enclosure is None or enclosure.get("url", "").rsplit("/", 1)[-1] not in (
-                filename, "Mugshot.dmg" if app == "mugshot" else filename
-            ) or item.findtext(f"{SPARKLE}shortVersionString") != version:
-                channel.remove(item)
-                continue
-            signed_name = enclosure.get("url").rsplit("/", 1)[-1]
-            signed_asset = assets[signed_name]
-            if (enclosure.get("length") != str(signed_asset["size"])
-                    or not enclosure.get(f"{SPARKLE}edSignature")):
-                raise ValueError(f"Appcast does not match {signed_name}")
-            enclosure.set("url", f"https://github.com/{REPO}/releases/download/{tag}/{signed_name}")
-            valid = True
-        if not valid:
-            raise ValueError(f"No signed appcast item for {tag}")
+        feed = validated_appcast(app, version, assets, gh(
+            "release", "download", tag, "-p", "appcast.xml", "-O", "-"
+        ))
     cask.write_text(source)
     (ROOT / "updates" / f"{app}.json").write_text(json.dumps(metadata, indent=2) + "\n")
     notes = ROOT / "release-notes" / app

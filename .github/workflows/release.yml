@@ -7,8 +7,8 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Published distribution tag
-        required: true
+        description: Published distribution tag (leave empty to reconcile public releases)
+        required: false
         type: string
       import_source:
         description: Import a published public source release
