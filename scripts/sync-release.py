@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Refresh one app from a published release in the central distribution repository."""
+import hashlib
 import json
 import re
 import subprocess
 import sys
+import tempfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -21,6 +23,74 @@ SPARKLE = "{http://www.andymatuschak.org/xml-namespaces/sparkle}"
 
 def gh(*args):
     return subprocess.check_output(["gh", *args, "--repo", REPO])
+
+
+def public_tag(tag):
+    app, separator, version = tag.rpartition("-v")
+    if not separator or app not in ASSETS or not re.fullmatch(
+        r"[0-9]+\.[0-9]+\.[0-9]+" + (r"-[0-9]+" if app == "metrix" else ""), version
+    ):
+        raise ValueError(f"Unsupported distribution tag: {tag}")
+    return app, version
+
+
+def import_public_release(tag):
+    app, version = public_tag(tag)
+    fields = "tagName,isDraft,isPrerelease,body,assets"
+    source = f"hwajin-me/{app}"
+    source_tag = "v" + version
+    upstream = json.loads(subprocess.check_output([
+        "gh", "release", "view", source_tag, "--repo", source, "--json", fields
+    ]))
+    if upstream["tagName"] != source_tag or upstream["isDraft"] or upstream["isPrerelease"]:
+        raise ValueError("Source release must be published and stable")
+    names = [ASSETS[app].format(version=version)]
+    if app in {"open-caffeine", "mugshot"}:
+        names.append("appcast.xml")
+    if app == "mugshot":
+        names.append("Mugshot.dmg")
+    source_assets = {asset["name"]: asset for asset in upstream["assets"]}
+    with tempfile.TemporaryDirectory() as staging:
+        directory = Path(staging)
+        for name in names:
+            file = directory / name
+            if name not in source_assets and app == "open-caffeine" and name == "appcast.xml":
+                file.write_bytes(subprocess.check_output([
+                    "gh", "api", f"repos/{source}/contents/appcast.xml?ref={source_tag}",
+                    "-H", "Accept: application/vnd.github.raw+json"
+                ]))
+                continue
+            subprocess.run(["gh", "release", "download", source_tag, "--repo", source,
+                            "-p", name, "-D", staging], check=True)
+            with file.open("rb") as payload:
+                digest = "sha256:" + hashlib.file_digest(payload, "sha256").hexdigest()
+            if digest != source_assets[name]["digest"]:
+                raise ValueError(f"Source asset digest mismatch for {name}")
+
+        result = subprocess.run(["gh", "release", "view", tag, "--repo", REPO, "--json", fields],
+                                capture_output=True)
+        if result.returncode:
+            notes = directory / "release-notes.md"
+            notes.write_text(upstream["body"] or "")
+            gh("release", "create", tag, "--draft", "--latest=false", "--title",
+               f"{app} {version}", "--notes-file", str(notes))
+            central = {"isDraft": True, "assets": []}
+        else:
+            central = json.loads(result.stdout)
+        assets = {asset["name"]: asset for asset in central["assets"]}
+        for name in names:
+            with (directory / name).open("rb") as payload:
+                digest = "sha256:" + hashlib.file_digest(payload, "sha256").hexdigest()
+            if name in assets:
+                if name != "appcast.xml" and assets[name]["digest"] != digest:
+                    raise ValueError(f"Central release contains a different {name}")
+            elif central["isDraft"]:
+                gh("release", "upload", tag, str(directory / name))
+            else:
+                raise ValueError(f"Published central release is missing {name}")
+        if central["isDraft"]:
+            gh("release", "edit", tag, "--draft=false", "--latest=false")
+    sync(tag)
 
 
 def version_key(value):
@@ -49,11 +119,7 @@ def reconcile():
 
 
 def sync(tag):
-    app, separator, version = tag.rpartition("-v")
-    if not separator or app not in ASSETS or not re.fullmatch(
-        r"[0-9]+\.[0-9]+\.[0-9]+" + (r"-[0-9]+" if app == "metrix" else ""), version
-    ):
-        raise ValueError(f"Unsupported distribution tag: {tag}")
+    app, version = public_tag(tag)
     release = json.loads(gh("release", "view", tag, "--json",
                             "tagName,isDraft,isPrerelease,body,assets,url"))
     if release["tagName"] != tag or release["isDraft"] or release["isPrerelease"]:
@@ -119,5 +185,7 @@ def sync(tag):
 if __name__ == "__main__":
     if sys.argv[1] == "--reconcile":
         reconcile()
+    elif sys.argv[1] == "--import":
+        import_public_release(sys.argv[2])
     else:
         sync(sys.argv[1])

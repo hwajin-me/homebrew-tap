@@ -10,6 +10,14 @@ on:
         description: Published distribution tag
         required: true
         type: string
+      import_source:
+        description: Import a published public source release
+        type: boolean
+        default: false
+      private_notes:
+        description: Approved public notes for a private release
+        required: false
+        type: string
 permissions:
   contents: write
 concurrency:
@@ -21,6 +29,8 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      IMPORT_SOURCE: ${{ inputs.import_source }}
+      PRIVATE_NOTES: ${{ inputs.private_notes }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,6 +40,8 @@ jobs:
             python3 scripts/sync-release.py --reconcile
           elif [[ "$RELEASE_TAG" =~ ^meetingassistant-(v[0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
             python3 scripts/record-private-version.py "${BASH_REMATCH[1]}"
+          elif [[ "$IMPORT_SOURCE" == true ]]; then
+            python3 scripts/sync-release.py --import "$RELEASE_TAG"
           else
             python3 scripts/sync-release.py "$RELEASE_TAG"
           fi
