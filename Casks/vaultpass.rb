@@ -1,6 +1,6 @@
 cask "vaultpass" do
-  version "1.0.14"
-  sha256 "4d86550b7657fced3b6c831611a24e2f003509abc0b2f6af229aed5021a6b98a"
+  version "1.0.16"
+  sha256 "4db25fbac5307db1ef337579772378f9bc9452a827421d8fd77334ff52345fc7"
 
   url "https://github.com/hwajin-me/homebrew-tap/releases/download/vaultpass-v#{version}/VaultPass-#{version}.zip"
   name "VaultPass"

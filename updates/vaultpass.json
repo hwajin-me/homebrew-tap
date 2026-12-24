@@ -1,16 +1,16 @@
 {
-  "tag_name": "v1.0.14",
-  "name": "vaultpass-v1.0.14",
-  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/vaultpass-v1.0.14",
-  "body": "- Rename folders and collections from the actions menu on iPhone and iPad. Collection deletion asks for confirmation.\n- Edit the full folder or collection name in a Mac dialog. Each organization now has its own menu, separate from its collections.",
+  "tag_name": "v1.0.16",
+  "name": "vaultpass-v1.0.16",
+  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/vaultpass-v1.0.16",
+  "body": "- Create organizations from the Mac sidebar and open the web vault\u2019s deletion settings as an owner. Empty organizations no longer show a redundant collection row.\n- Find the add buttons beside their sidebar headings. Progress updates no longer move the sidebar.\n- See both actions in the empty Codes view, even in a narrow window.\n- Start VaultPass in the background at login and see a clearer account and server summary in Settings.\n- Resize large vaults more smoothly.",
   "draft": false,
   "prerelease": false,
   "assets": [
     {
-      "name": "VaultPass-1.0.14.zip",
-      "size": 13774438,
-      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/vaultpass-v1.0.14/VaultPass-1.0.14.zip",
-      "digest": "sha256:4d86550b7657fced3b6c831611a24e2f003509abc0b2f6af229aed5021a6b98a"
+      "name": "VaultPass-1.0.16.zip",
+      "size": 13485447,
+      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/vaultpass-v1.0.16/VaultPass-1.0.16.zip",
+      "digest": "sha256:4db25fbac5307db1ef337579772378f9bc9452a827421d8fd77334ff52345fc7"
     }
   ]
 }
