@@ -1,16 +1,16 @@
 {
-  "tag_name": "v1.0.3-20261217104031",
-  "name": "metrix-v1.0.3-20261217104031",
-  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/metrix-v1.0.3-20261217104031",
-  "body": "## What to Test\n- Switch networks during a conversation and verify queued messages send in order after reconnecting.\n- On iOS, check scheduled delivery and touch and hold a photo or video notification to preview it.\n- On macOS, open several conversations and check scrolling, resizing, and media browsing.\n- Check the condensed conversation menu and preview, security-key entry, and confirmation before signing out a session.\n- Return from background and switch networks. Check that messages resume and brief network changes do not flash an error banner.",
+  "tag_name": "v1.0.3-20261217104032",
+  "name": "metrix-v1.0.3-20261217104032",
+  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/metrix-v1.0.3-20261217104032",
+  "body": "## What to Test\n- Choose a custom app icon background and check that its speech bubble is black or white.\n- Receive a message while Metrix is active and check that the in-app banner clears the header buttons.",
   "draft": false,
   "prerelease": false,
   "assets": [
     {
-      "name": "Metrix-1.0.3-20261217104031.zip",
-      "size": 89326064,
-      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/metrix-v1.0.3-20261217104031/Metrix-1.0.3-20261217104031.zip",
-      "digest": "sha256:cd812ef8e6c9b9721f4af7150686a04b9bc643ce4d0bdd2ba162401d604741f2"
+      "name": "Metrix-1.0.3-20261217104032.zip",
+      "size": 87684301,
+      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/metrix-v1.0.3-20261217104032/Metrix-1.0.3-20261217104032.zip",
+      "digest": "sha256:346035f67bfa90b4dc5b29ce935355d38d4495c88fad84c02f90c320ebcd9e6a"
     }
   ]
 }
