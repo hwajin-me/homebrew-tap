@@ -3,16 +3,28 @@
     <channel>
         <title>Mugshot</title>
         <item>
-            <title>2.0.7</title>
-            <pubDate>Thu, 24 Dec 2026 02:12:10 +0900</pubDate>
-            <sparkle:version>108</sparkle:version>
-            <sparkle:shortVersionString>2.0.7</sparkle:shortVersionString>
+            <title>2.1.0</title>
+            <pubDate>Thu, 24 Dec 2026 21:01:52 +0900</pubDate>
+            <sparkle:version>109</sparkle:version>
+            <sparkle:shortVersionString>2.1.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <enclosure url="https://github.com/hwajin-me/homebrew-tap/releases/download/mugshot-v2.0.7/Mugshot.dmg" length="39998419" type="application/octet-stream" sparkle:edSignature="YkUz3/RSl4c632R9TGI+tPbRjSKP7DO4xqY1hZJTk/iwW3VeVqio47ahNAcfOgPaWHNTS20rOveWzF4czYJPCg==" />
-        <description>&lt;pre&gt;- Find settings from the sidebar using English or Korean search terms.
-- Keep the last camera ready after a scan based on power, charging state, saved places, Mac, camera name or specific device. Existing plugged-in settings keep their original behavior.
-- Start quietly at login. Reopen Mugshot or use the menu bar to show settings.
-- Identify the safety guard and authentication components as part of Mugshot in macOS. Install the signed package to refresh the system components.&lt;/pre&gt;</description></item>
+            <enclosure url="https://github.com/hwajin-me/homebrew-tap/releases/download/mugshot-v2.1.0/Mugshot.dmg" length="40953517" type="application/octet-stream" sparkle:edSignature="sXRCuZzQJ2nDr0qJf+5jPLWBh/S9MbdgxP3X90e5eum4/IwpLhyiHMT/8BYfLrg+3Hmq35buHi9XBmoDwo/YAA==" />
+        <description>&lt;pre&gt;- Use a trackpad pattern instead of your face for sudo, administrator and system password dialogs (Beta): hold four or five fingers in your own shape, or draw a path over nine points. Unlocking the Mac with a pattern is a separate option, off by default.
+- Browse the authentication history, keep it for 1, 7, 30, 60 or 90 days, and optionally keep a picture of every successful authentication as HEIC, JPG or WebP. History and pictures can sync between your Macs through iCloud Drive, encrypted with your passphrase.
+- Every successful scan strengthens the learned look it resembles, and a stranger weakens it. Learned looks are used by the test scan only.
+- Diagnostics shows whether each feature is set up and working, and can repair it. Touch ID for sudo can be turned on there.
+- Answer administrator prompts when a sandboxed app saves into a protected folder. Install the signed package to refresh the system components.
+- Feel a light tap when the pointer reaches the notch, and change the notch texts. Long texts shrink before they are cut off.
+- Password dialogs and the lock screen are now filled after a face match even if you typed something meanwhile: Mugshot waits for a pause, then replaces it. An empty account name gets your full name, as macOS shows it.
+- Smart-card PIN panels, preference sync through iCloud Drive and paired-Mac approval are more reliable.
+- A pause after failed attempts, or a head turn asked for, now also applies to a request that was waiting for the camera.
+- After a changed login password is refused twice, password dialogs are no longer filled with the old one. Settings asks you to save the new one.
+- A pause after failed attempts now survives a restart of the recognition engine. The count is kept by the system helper, out of reach of other programs of your account.
+- Uninstalling no longer waits for iCloud without end, and pictures without a history entry and files of interrupted writes are removed.
+- The notch preview in Settings no longer animates without end, which kept the processor busy while the window was open.
+- Mac unlock scans again when the camera was still busy, starts by key or shortcut also when Mugshot opens on a locked screen, and a click on the notch ends a wait for the paired Mac.
+- The sealed settings file can be read only by the system and by accounts enrolled on this Mac.
+- While preferences sync through iCloud Drive, switching profiles no longer replaces newer synced settings on your other Macs, and two Macs that changed them offline sync again. Removing a profile asks first.&lt;/pre&gt;</description></item>
     </channel>
 </rss>
