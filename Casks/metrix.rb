@@ -1,6 +1,6 @@
 cask "metrix" do
-  version "1.0.3-20261217104032"
-  sha256 "346035f67bfa90b4dc5b29ce935355d38d4495c88fad84c02f90c320ebcd9e6a"
+  version "1.0.3-20261217104033"
+  sha256 "aa91cbed68ffbb975f1a0dc19920c1ae531de2581de8dd46fad02b40223cd815"
 
   url "https://github.com/hwajin-me/homebrew-tap/releases/download/metrix-v#{version}/Metrix-#{version}.zip"
   name "Metrix"
