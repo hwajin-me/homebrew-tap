@@ -1,16 +1,16 @@
 {
-  "tag_name": "v1.0.3-20261217104034",
-  "name": "metrix-v1.0.3-20261217104034",
-  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/metrix-v1.0.3-20261217104034",
-  "body": "## What to Test\n- Check unread badges in the conversation list and on the jump button while reading older messages. Counts above 99 show 99+.\n- Choose a count, dot or hidden indicator and preview the jump badge color in Notifications.\n- Reopen the app with pinned conversations and check Space labels, latest messages and unread counts.\n- Check that iOS no longer posts a generic catch-up summary after sync. Verify the small notification icon after updating.",
+  "tag_name": "v1.0.3-20261217104035",
+  "name": "metrix-v1.0.3-20261217104035",
+  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/metrix-v1.0.3-20261217104035",
+  "body": "## What to Test\n- Start Fetch All on two devices. Send messages, switch apps, and resume history after interruption.\n- Join or leave rooms and Spaces while syncing. Check the current Space list and previously saved conversations.\n- Compare edits, reactions, replies, deleted items, read receipts and attachments after reconnecting.\n- Check Live Activity progress and room previews. Try calls, notification previews and media playback.",
   "draft": false,
   "prerelease": false,
   "assets": [
     {
-      "name": "Metrix-1.0.3-20261217104034.zip",
-      "size": 87758713,
-      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/metrix-v1.0.3-20261217104034/Metrix-1.0.3-20261217104034.zip",
-      "digest": "sha256:19395618bcea0f4035a7262d8dda57bd753889fd472e3f4434e4499ac21b5a58"
+      "name": "Metrix-1.0.3-20261217104035.zip",
+      "size": 88155901,
+      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/metrix-v1.0.3-20261217104035/Metrix-1.0.3-20261217104035.zip",
+      "digest": "sha256:6154ef18fd6a5c128d161d7ec5489741d7d58095de5541bb06a5e85ff80fd37c"
     }
   ]
 }
