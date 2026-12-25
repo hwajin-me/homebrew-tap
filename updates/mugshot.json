@@ -1,16 +1,16 @@
 {
-  "tag_name": "v2.1.2",
-  "name": "mugshot-v2.1.2",
-  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/mugshot-v2.1.2",
-  "body": "- Settings \u203a General \u203a Always keep the camera on: the camera runs from the start and comes back after sleep, a restart of the engine or use by another app, instead of only staying on after a scan. Test scans, dialogs and sudo share it.\n- sudo in Terminal asks for your face, your trackpad pattern, Touch ID and the password at the same time; the first to succeed is used and the others close. Update the sudo component to get it.\n- Turning on Touch ID for sudo no longer ends in \"Operation not permitted\": Mugshot opens Full Disk Access and says what to turn on.\n- Finger shapes accept a less exact placement.\n- The nine points of a drawn path are a phone-sized square in the middle of the trackpad instead of all of it. Paths you already set stay valid.",
+  "tag_name": "v2.1.4",
+  "name": "mugshot-v2.1.4",
+  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/mugshot-v2.1.4",
+  "body": "Mugshot 2.1.4. Changelog in the update feed.",
   "draft": false,
   "prerelease": false,
   "assets": [
     {
       "name": "Mugshot.pkg",
-      "size": 41557387,
-      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/mugshot-v2.1.2/Mugshot.pkg",
-      "digest": "sha256:cded215f8177a1fb541ae197a1492ef5dc8f9984f97f67c7f6288fd44e57f9a4"
+      "size": 41584077,
+      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/mugshot-v2.1.4/Mugshot.pkg",
+      "digest": "sha256:2e70afc43b911e17dac24f59e3b9bf0ba35680ed2134d174f651455809a7daff"
     }
   ]
 }
