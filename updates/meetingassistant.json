@@ -1,4 +1,4 @@
 {
-  "tag_name": "v1.5.2",
-  "body": "- Camera-off tiles and chat now share participant colors and initials. The final row of the camera grid is centered, and short conversations start just below search on macOS 15 and later.\n- Assistant separates the answer from the question field and shows a clear keyboard focus ring.\n- New Meeting uses color-coded cards with improved dark mode contrast."
+  "tag_name": "v1.5.3",
+  "body": "- Search Saved Clips by name. In narrow windows, clip details wrap below the badges.\n- In narrow calls, Leave stays visible while the other controls scroll.\n- Messages hidden by chat search stay unread. Choose \"New messages ↓\" to clear the search and jump to the latest one.\n- If a loop fails to start, the live camera is no longer left on air.\n- Fixes in Zoom video and screen sharing, the virtual microphone, notifications and the camera extension."
 }
