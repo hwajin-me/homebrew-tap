@@ -1,16 +1,16 @@
 {
-  "tag_name": "v1.0.20",
-  "name": "vaultpass-v1.0.20",
-  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/vaultpass-v1.0.20",
-  "body": "- Add Host, HostName, User, Port and IdentityFile to an SSH key, or import them from an SSH config file. Copy the generated Host entry or save it as a file for `Include`.\n- Import SSH keys from OpenSSH, PEM, P8, P12 and PFX files (Ed25519, ECDSA and RSA). Export them as OpenSSH, PEM, P8 or PUB. RSA keys stored in OpenSSH format export only in that format.\n- Export stored certificate files as they were imported, or as PEM, CRT, CER, P8 or OpenSSH. P12 files open with their password, which is not saved.",
+  "tag_name": "v1.0.21",
+  "name": "vaultpass-v1.0.21",
+  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/vaultpass-v1.0.21",
+  "body": "- Add App Password, Gender and Bank Account custom fields. API Key is now in the main Add Field menu.\n- Set password length, numbers and special characters from Settings > Generator. Random word usernames can include a special character.\n- iPhone Safari extension: an unlock that cannot list anything now says so instead of showing the Unlock button again.\n- Tidier sync settings: explanations sit under their switches.",
   "draft": false,
   "prerelease": false,
   "assets": [
     {
-      "name": "VaultPass-1.0.20.zip",
-      "size": 13637599,
-      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/vaultpass-v1.0.20/VaultPass-1.0.20.zip",
-      "digest": "sha256:045ec6e00849d1d4ce4240b26f965f8b5a4541aa46ffd3b4982210b9f447af53"
+      "name": "VaultPass-1.0.21.zip",
+      "size": 13647328,
+      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/vaultpass-v1.0.21/VaultPass-1.0.21.zip",
+      "digest": "sha256:50d3c064b7d37cd0b1b32dc576d01cfe7ac7bf962a9ca7a2148f9fb2e2de25cb"
     }
   ]
 }
