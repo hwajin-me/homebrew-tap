@@ -1,16 +1,16 @@
 {
-  "tag_name": "v1.0.18",
-  "name": "vaultpass-v1.0.18",
-  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/vaultpass-v1.0.18",
-  "body": "- Safari now refreshes the original field after Touch ID, even if the vault takes a moment to become available. Choose a login to fill it.\n- The Safari popover clears outdated unlock prompts. AutoFill shows progress while your logins load.\n- The Safari toolbar, form fields and AutoFill sheet now use the two-key VaultPass icon.\n- Sync from Apple Shortcuts or choose shorter automatic sync intervals in Settings. Frequent syncs increase network and energy use.\n- Improved background launch and window handling on Mac.",
+  "tag_name": "v1.0.19",
+  "name": "vaultpass-v1.0.19",
+  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/vaultpass-v1.0.19",
+  "body": "- Improved Apple Passwords import for passkeys: active passkeys are matched across different hosts and subdomains, trashed items no longer block re-importing a passkey, and replacing an item keeps passkeys across split entries by relying party and credential ID.\n- Validated verification codes during import so invalid secrets are reported instead of saved, kept secondary codes as live one-time password fields, and stopped reporting false differences between equivalent Base32 and `otpauth://` seeds.\n- Improved duplicate detection and modification handling: logins without URLs are matched cleanly, tags merge without duplication or removing existing tags, conflict updates ask for confirmation, and empty field selections no longer toggle favorite state.\n- Stabilized transfer history keys for single- and multi-credential items across sibling reordering and edits, and surfaced hidden field differences when adding a passkey to an existing login.",
   "draft": false,
   "prerelease": false,
   "assets": [
     {
-      "name": "VaultPass-1.0.18.zip",
-      "size": 13492475,
-      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/vaultpass-v1.0.18/VaultPass-1.0.18.zip",
-      "digest": "sha256:8de94cb0e016e3c2f0e6f33a11888b783edd760de899d4062cb10f898862ee02"
+      "name": "VaultPass-1.0.19.zip",
+      "size": 13524565,
+      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/vaultpass-v1.0.19/VaultPass-1.0.19.zip",
+      "digest": "sha256:da3bda94149ded1d00d27c2d166f7baff980c06c67f15e24692b675a00ea8b42"
     }
   ]
 }
