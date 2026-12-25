@@ -1,16 +1,16 @@
 {
-  "tag_name": "v1.0.19",
-  "name": "vaultpass-v1.0.19",
-  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/vaultpass-v1.0.19",
-  "body": "- Improved Apple Passwords import for passkeys: active passkeys are matched across different hosts and subdomains, trashed items no longer block re-importing a passkey, and replacing an item keeps passkeys across split entries by relying party and credential ID.\n- Validated verification codes during import so invalid secrets are reported instead of saved, kept secondary codes as live one-time password fields, and stopped reporting false differences between equivalent Base32 and `otpauth://` seeds.\n- Improved duplicate detection and modification handling: logins without URLs are matched cleanly, tags merge without duplication or removing existing tags, conflict updates ask for confirmation, and empty field selections no longer toggle favorite state.\n- Stabilized transfer history keys for single- and multi-credential items across sibling reordering and edits, and surfaced hidden field differences when adding a passkey to an existing login.",
+  "tag_name": "v1.0.20",
+  "name": "vaultpass-v1.0.20",
+  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/vaultpass-v1.0.20",
+  "body": "- Add Host, HostName, User, Port and IdentityFile to an SSH key, or import them from an SSH config file. Copy the generated Host entry or save it as a file for `Include`.\n- Import SSH keys from OpenSSH, PEM, P8, P12 and PFX files (Ed25519, ECDSA and RSA). Export them as OpenSSH, PEM, P8 or PUB. RSA keys stored in OpenSSH format export only in that format.\n- Export stored certificate files as they were imported, or as PEM, CRT, CER, P8 or OpenSSH. P12 files open with their password, which is not saved.",
   "draft": false,
   "prerelease": false,
   "assets": [
     {
-      "name": "VaultPass-1.0.19.zip",
-      "size": 13524565,
-      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/vaultpass-v1.0.19/VaultPass-1.0.19.zip",
-      "digest": "sha256:da3bda94149ded1d00d27c2d166f7baff980c06c67f15e24692b675a00ea8b42"
+      "name": "VaultPass-1.0.20.zip",
+      "size": 13637599,
+      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/vaultpass-v1.0.20/VaultPass-1.0.20.zip",
+      "digest": "sha256:045ec6e00849d1d4ce4240b26f965f8b5a4541aa46ffd3b4982210b9f447af53"
     }
   ]
 }
