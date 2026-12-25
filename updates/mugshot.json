@@ -1,16 +1,16 @@
 {
-  "tag_name": "v2.1.0",
-  "name": "mugshot-v2.1.0",
-  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/mugshot-v2.1.0",
-  "body": "- Use a trackpad pattern instead of your face for sudo, administrator and system password dialogs (Beta): hold four or five fingers in your own shape, or draw a path over nine points. Unlocking the Mac with a pattern is a separate option, off by default.\n- Browse the authentication history, keep it for 1, 7, 30, 60 or 90 days, and optionally keep a picture of every successful authentication as HEIC, JPG or WebP. History and pictures can sync between your Macs through iCloud Drive, encrypted with your passphrase.\n- Every successful scan strengthens the learned look it resembles, and a stranger weakens it. Learned looks are used by the test scan only.\n- Diagnostics shows whether each feature is set up and working, and can repair it. Touch ID for sudo can be turned on there.\n- Answer administrator prompts when a sandboxed app saves into a protected folder. Install the signed package to refresh the system components.\n- Feel a light tap when the pointer reaches the notch, and change the notch texts. Long texts shrink before they are cut off.\n- Password dialogs and the lock screen are now filled after a face match even if you typed something meanwhile: Mugshot waits for a pause, then replaces it. An empty account name gets your full name, as macOS shows it.\n- Smart-card PIN panels, preference sync through iCloud Drive and paired-Mac approval are more reliable.\n- A pause after failed attempts, or a head turn asked for, now also applies to a request that was waiting for the camera.\n- After a changed login password is refused twice, password dialogs are no longer filled with the old one. Settings asks you to save the new one.\n- A pause after failed attempts now survives a restart of the recognition engine. The count is kept by the system helper, out of reach of other programs of your account.\n- Uninstalling no longer waits for iCloud without end, and pictures without a history entry and files of interrupted writes are removed.\n- The notch preview in Settings no longer animates without end, which kept the processor busy while the window was open.\n- Mac unlock scans again when the camera was still busy, starts by key or shortcut also when Mugshot opens on a locked screen, and a click on the notch ends a wait for the paired Mac.\n- The sealed settings file can be read only by the system and by accounts enrolled on this Mac.\n- While preferences sync through iCloud Drive, switching profiles no longer replaces newer synced settings on your other Macs, and two Macs that changed them offline sync again. Removing a profile asks first.",
+  "tag_name": "v2.1.2",
+  "name": "mugshot-v2.1.2",
+  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/mugshot-v2.1.2",
+  "body": "- Settings \u203a General \u203a Always keep the camera on: the camera runs from the start and comes back after sleep, a restart of the engine or use by another app, instead of only staying on after a scan. Test scans, dialogs and sudo share it.\n- sudo in Terminal asks for your face, your trackpad pattern, Touch ID and the password at the same time; the first to succeed is used and the others close. Update the sudo component to get it.\n- Turning on Touch ID for sudo no longer ends in \"Operation not permitted\": Mugshot opens Full Disk Access and says what to turn on.\n- Finger shapes accept a less exact placement.\n- The nine points of a drawn path are a phone-sized square in the middle of the trackpad instead of all of it. Paths you already set stay valid.",
   "draft": false,
   "prerelease": false,
   "assets": [
     {
       "name": "Mugshot.pkg",
-      "size": 41534506,
-      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/mugshot-v2.1.0/Mugshot.pkg",
-      "digest": "sha256:aba04079b42c438a5ee4f16b94fe0505d370566f1bf5982fd49a0281788363bf"
+      "size": 41557387,
+      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/mugshot-v2.1.2/Mugshot.pkg",
+      "digest": "sha256:cded215f8177a1fb541ae197a1492ef5dc8f9984f97f67c7f6288fd44e57f9a4"
     }
   ]
 }
