@@ -1,16 +1,16 @@
 {
-  "tag_name": "v1.8.8",
-  "name": "open-caffeine-v1.8.8",
-  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/open-caffeine-v1.8.8",
-  "body": "- While Universal Control links the Mac to another Mac or iPad, \"Dim displays when idle\" keeps the displays lit. Once the link ends, dimming resumes after about the usual delay.\n- Display Off and Dim Now still work while linked, and a link never lights a display that is already dark.",
+  "tag_name": "v1.8.9",
+  "name": "open-caffeine-v1.8.9",
+  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/open-caffeine-v1.8.9",
+  "body": "- New setting, on by default: **Dim together with Universal Control** (Settings \u203a Sessions & Battery). While Universal Control links your Macs, displays dim only once all of them are idle, and using one lights the others.\n- Fixes linked Macs keeping each other's displays lit for as long as Universal Control stayed connected (1.8.8).\n- Update every linked Mac, and allow Open Caffeine in Local Network if macOS asks. If a linked device can't be asked, such as an iPad, Universal Control's traffic decides.",
   "draft": false,
   "prerelease": false,
   "assets": [
     {
-      "name": "Open-Caffeine-1.8.8.zip",
-      "size": 5762003,
-      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/open-caffeine-v1.8.8/Open-Caffeine-1.8.8.zip",
-      "digest": "sha256:96810e67dc8e4e1879311f5ed5363f954c72c8910366d876ea4c69d66e4f3a26"
+      "name": "Open-Caffeine-1.8.9.zip",
+      "size": 5799570,
+      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/open-caffeine-v1.8.9/Open-Caffeine-1.8.9.zip",
+      "digest": "sha256:28d92ee64dc7c51ba9945009e6dc6bb23fef812605f6f3295c848cd493a7da5f"
     }
   ]
 }

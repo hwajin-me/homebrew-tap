@@ -1,6 +1,6 @@
 cask "open-caffeine" do
-  version "1.8.8"
-  sha256 "96810e67dc8e4e1879311f5ed5363f954c72c8910366d876ea4c69d66e4f3a26"
+  version "1.8.9"
+  sha256 "28d92ee64dc7c51ba9945009e6dc6bb23fef812605f6f3295c848cd493a7da5f"
 
   url "https://github.com/hwajin-me/homebrew-tap/releases/download/open-caffeine-v#{version}/Open-Caffeine-#{version}.zip"
   name "Open Caffeine"
