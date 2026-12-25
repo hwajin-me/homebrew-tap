@@ -1,16 +1,16 @@
 {
-  "tag_name": "v1.0.3-20261217104036",
-  "name": "metrix-v1.0.3-20261217104036",
-  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/metrix-v1.0.3-20261217104036",
-  "body": "# Metrix 1.0.3\n\n- Chats keep their reading position under incoming traffic, reuse fewer open timelines, and recover the latest view before replacing a historical one.\n- Links, phone numbers, and email addresses have long-press actions. Read receipts are grouped where they repeat and open reader profiles.\n- The photo editor adds shapes, mosaic, text, and color controls. The voice-send button responds to the microphone level.\n- Media uses saved files first, picks a representative video frame when a poster is missing, and can remove individual on-device archive copies from Settings.\n- The iOS Calls workspace brings new chats, Metrix call history, contacts, and a dialer together. Nearby Voice pairs two Metrix devices on the same local network, and numbered calls open the system Phone app.\n- iOS prefers the native push alert on confirmed routes to reduce duplicate banners, while retaining local alerts for unconfirmed routes.",
+  "tag_name": "v1.0.3-20261217104037",
+  "name": "metrix-v1.0.3-20261217104037",
+  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/metrix-v1.0.3-20261217104037",
+  "body": "# Metrix 1.0.3\n\n- Chats load earlier messages in the background while keeping loaded messages visible. Recently opened chats stay ready to reopen, and saved reading positions are restored when a chat needs to be rebuilt.\n- Jumping to the latest message animates without scrolling through the entire history.\n- The iOS Calls workspace opens with a native transition and uses system tabs. New Chat returns to the Matrix conversation list.",
   "draft": false,
   "prerelease": false,
   "assets": [
     {
-      "name": "Metrix-1.0.3-20261217104036.zip",
-      "size": 88222701,
-      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/metrix-v1.0.3-20261217104036/Metrix-1.0.3-20261217104036.zip",
-      "digest": "sha256:6dc76c6816e7d0c0c93626d4af00a03e3b4ac7ab3bbd240b0e625334e7bf9c90"
+      "name": "Metrix-1.0.3-20261217104037.zip",
+      "size": 88253555,
+      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/metrix-v1.0.3-20261217104037/Metrix-1.0.3-20261217104037.zip",
+      "digest": "sha256:95ddd15de718b743e4d9592a5c746d02cdb4939811fdbf060a3036c08cec7383"
     }
   ]
 }
