@@ -1,16 +1,16 @@
 {
-  "tag_name": "v1.8.9",
-  "name": "open-caffeine-v1.8.9",
-  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/open-caffeine-v1.8.9",
-  "body": "- New setting, on by default: **Dim together with Universal Control** (Settings \u203a Sessions & Battery). While Universal Control links your Macs, displays dim only once all of them are idle, and using one lights the others.\n- Fixes linked Macs keeping each other's displays lit for as long as Universal Control stayed connected (1.8.8).\n- Update every linked Mac, and allow Open Caffeine in Local Network if macOS asks. If a linked device can't be asked, such as an iPad, Universal Control's traffic decides.",
+  "tag_name": "v1.8.10",
+  "name": "open-caffeine-v1.8.10",
+  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/open-caffeine-v1.8.10",
+  "body": "- Added Settings \u203a Maintenance for helper repair and uninstall.\n- Improved sleep, brightness and Screen Sharing recovery after crashes and interrupted removal.\n- Reduced Universal Control polling and redundant iCloud settings writes.\n- Preserved profile drafts when a profile changes on another Mac and kept feedback controls visible in smaller windows.",
   "draft": false,
   "prerelease": false,
   "assets": [
     {
-      "name": "Open-Caffeine-1.8.9.zip",
-      "size": 5799570,
-      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/open-caffeine-v1.8.9/Open-Caffeine-1.8.9.zip",
-      "digest": "sha256:28d92ee64dc7c51ba9945009e6dc6bb23fef812605f6f3295c848cd493a7da5f"
+      "name": "Open-Caffeine-1.8.10.zip",
+      "size": 5888615,
+      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/open-caffeine-v1.8.10/Open-Caffeine-1.8.10.zip",
+      "digest": "sha256:fe57b14eeb9a89524c5bbb9065342a640492032b927f9a3f4ccfdfaecc5bf68a"
     }
   ]
 }

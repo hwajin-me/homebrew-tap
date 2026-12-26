@@ -3,14 +3,15 @@
     <channel>
         <title>Open Caffeine</title>
         <item>
-            <title>1.8.9</title>
-            <pubDate>Sat, 26 Dec 2026 02:42:01 +0900</pubDate>
-            <sparkle:version>37</sparkle:version>
-            <sparkle:shortVersionString>1.8.9</sparkle:shortVersionString>
+            <title>1.8.10</title>
+            <pubDate>Sat, 26 Dec 2026 14:21:25 +0900</pubDate>
+            <sparkle:version>38</sparkle:version>
+            <sparkle:shortVersionString>1.8.10</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-            <enclosure url="https://github.com/hwajin-me/homebrew-tap/releases/download/open-caffeine-v1.8.9/Open-Caffeine-1.8.9.zip" length="5799570" type="application/octet-stream" sparkle:edSignature="LWZl/AbhbJPJqW0VOqXJ2p7OdvJpqzzLxKwHTMwW+CEI7nEjqMfOiYKPi2Vg2FAZkWBNcTgYJKqj54AC4TrSCA==" />
-        <description>&lt;pre&gt;- New setting, on by default: **Dim together with Universal Control** (Settings › Sessions &amp;amp; Battery). While Universal Control links your Macs, displays dim only once all of them are idle, and using one lights the others.
-- Fixes linked Macs keeping each other&amp;#x27;s displays lit for as long as Universal Control stayed connected (1.8.8).
-- Update every linked Mac, and allow Open Caffeine in Local Network if macOS asks. If a linked device can&amp;#x27;t be asked, such as an iPad, Universal Control&amp;#x27;s traffic decides.&lt;/pre&gt;</description></item>
+            <enclosure url="https://github.com/hwajin-me/homebrew-tap/releases/download/open-caffeine-v1.8.10/Open-Caffeine-1.8.10.zip" length="5888615" type="application/octet-stream" sparkle:edSignature="Pf9KVylYvD/k9b8lq7i6qiFQrgcZyxC3gfAnHMlsnVsh/JtLcP42Ht+1zQ68Ba+vz7+F3ydynearNTkcj0WsBw==" />
+        <description>&lt;pre&gt;- Added Settings › Maintenance for helper repair and uninstall.
+- Improved sleep, brightness and Screen Sharing recovery after crashes and interrupted removal.
+- Reduced Universal Control polling and redundant iCloud settings writes.
+- Preserved profile drafts when a profile changes on another Mac and kept feedback controls visible in smaller windows.&lt;/pre&gt;</description></item>
     </channel>
 </rss>
