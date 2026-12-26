@@ -1,16 +1,16 @@
 {
-  "tag_name": "v2.1.4",
-  "name": "mugshot-v2.1.4",
-  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/mugshot-v2.1.4",
-  "body": "Mugshot 2.1.4. Changelog in the update feed.",
+  "tag_name": "v2.1.5",
+  "name": "mugshot-v2.1.5",
+  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/mugshot-v2.1.5",
+  "body": "- Locking, sleeping or switching users closes History and cancels pending Face Library and profile authentication prompts. On macOS 15 and later, changing authentication settings also refreshes Touch ID availability.\n- Lock-screen input monitoring recovers on wake and after switching users. Locking, sleeping or switching away stops interactive enrollment and dialog scans.\n- Paired Macs retry discovery while the desktop is becoming available. History sync drops obsolete cache entries and skips sequence writes when the index is unchanged.\n- History returns to All Macs when the selected Mac disappears or becomes unavailable. Refreshing clears the selection for older records without stable IDs.\n- Large histories open and filter with fewer passes through the records. Settings search reuses localized terms and opens Recognition for confidence and camera options.\n- The installer, disk image and signed Sparkle appcast now ship together so Homebrew can update from the same release.",
   "draft": false,
   "prerelease": false,
   "assets": [
     {
       "name": "Mugshot.pkg",
-      "size": 41584077,
-      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/mugshot-v2.1.4/Mugshot.pkg",
-      "digest": "sha256:2e70afc43b911e17dac24f59e3b9bf0ba35680ed2134d174f651455809a7daff"
+      "size": 41617968,
+      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/mugshot-v2.1.5/Mugshot.pkg",
+      "digest": "sha256:4a102c48580775e243f555eddac5436277975842314c4ee195eb5fb148e7c585"
     }
   ]
 }

@@ -2,15 +2,10 @@
 <rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
     <channel>
         <title>Mugshot</title>
-        <item>
-            <title>2.1.4</title>
-            <pubDate>Fri, 25 Dec 2026 16:41:13 GMT</pubDate>
-            <sparkle:version>112</sparkle:version>
-            <sparkle:shortVersionString>2.1.4</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <enclosure url="https://github.com/hwajin-me/homebrew-tap/releases/download/mugshot-v2.1.4/Mugshot.dmg" length="40996411" type="application/octet-stream" sparkle:edSignature="nStGmGJ2vAHzFUjMabLayYFrzJ3vm2IhrWAIa5iD7SfnEbN2N5GF7m7Z4HSOruUOxmRWcZgV3MG6cYrrmj1dCQ==" />
-            <description>&lt;pre&gt;Mugshot 2.1.4. Changelog in the update feed.&lt;/pre&gt;</description>
-        </item>
-        </channel>
+        <item><title>2.1.5</title><pubDate>Sat, 26 Dec 2026 05:20:57 GMT</pubDate><sparkle:version>114</sparkle:version><sparkle:shortVersionString>2.1.5</sparkle:shortVersionString><sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion><sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements><enclosure url="https://github.com/hwajin-me/homebrew-tap/releases/download/mugshot-v2.1.5/Mugshot.dmg" length="41024619" type="application/octet-stream" sparkle:edSignature="Ehko08a7fC2MxR/KGyFsyjxB5DR/mzyOdsVjlABGtwZB/LEt9uBoz1ZbWdvmfuzgVgNrNEuAPvCWJQdmZpc5Bw==" /><description>&lt;pre&gt;- Locking, sleeping or switching users closes History and cancels pending Face Library and profile authentication prompts. On macOS 15 and later, changing authentication settings also refreshes Touch ID availability.
+- Lock-screen input monitoring recovers on wake and after switching users. Locking, sleeping or switching away stops interactive enrollment and dialog scans.
+- Paired Macs retry discovery while the desktop is becoming available. History sync drops obsolete cache entries and skips sequence writes when the index is unchanged.
+- History returns to All Macs when the selected Mac disappears or becomes unavailable. Refreshing clears the selection for older records without stable IDs.
+- Large histories open and filter with fewer passes through the records. Settings search reuses localized terms and opens Recognition for confidence and camera options.
+- The installer, disk image and signed Sparkle appcast now ship together so Homebrew can update from the same release.&lt;/pre&gt;</description></item></channel>
 </rss>
