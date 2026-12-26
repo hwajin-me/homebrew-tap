@@ -1,16 +1,16 @@
 {
-  "tag_name": "v2.7.3",
-  "name": "fanner-v2.7.3",
-  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/fanner-v2.7.3",
-  "body": "Fanner limits update downloads to GitHub release hosts before checking the checksum and the signed app.",
+  "tag_name": "v2.7.4",
+  "name": "fanner-v2.7.4",
+  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/fanner-v2.7.4",
+  "body": "- Fan profiles now respect the minimum speed immediately when the chip reaches 80 \u00b0C, even with slow ramp settings or small temperature changes.\n- Fanner rechecks iCloud settings before replacing them and retries if another edit has arrived. Turning sync off cancels queued uploads.\n- Settings over 1 MB no longer replace the last readable cloud file.\n- Sync comparisons run off the main thread, and Wi-Fi and location updates avoid redundant profile checks.",
   "draft": false,
   "prerelease": false,
   "assets": [
     {
       "name": "Fanner.dmg",
-      "size": 3954636,
-      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/fanner-v2.7.3/Fanner.dmg",
-      "digest": "sha256:45ce6ff56fb0c7f3b7889d729092792c7a69349795ffac29b6a9f9693b503e59"
+      "size": 3967317,
+      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/fanner-v2.7.4/Fanner.dmg",
+      "digest": "sha256:164d19a7f86db7750ee677ff4538619fd4438c65f0320ee4490af116ac11325d"
     }
   ]
 }
