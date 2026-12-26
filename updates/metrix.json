@@ -1,16 +1,16 @@
 {
-  "tag_name": "v1.0.3-20261217104037",
-  "name": "metrix-v1.0.3-20261217104037",
-  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/metrix-v1.0.3-20261217104037",
-  "body": "# Metrix 1.0.3\n\n- Chats load earlier messages in the background while keeping loaded messages visible. Recently opened chats stay ready to reopen, and saved reading positions are restored when a chat needs to be rebuilt.\n- Jumping to the latest message animates without scrolling through the entire history.\n- The iOS Calls workspace opens with a native transition and uses system tabs. New Chat returns to the Matrix conversation list.",
+  "tag_name": "v1.0.3-20261217104038",
+  "name": "metrix-v1.0.3-20261217104038",
+  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/metrix-v1.0.3-20261217104038",
+  "body": "# Metrix 1.0.3\n\n- Recent conversations open faster. You can choose which chats to preload, and a slow room no longer holds up the next one when another finishes.\n- Editing a message refreshes fewer rows. Reply previews stay available when the same event arrives twice during sync.\n- Notifications handle duplicate deliveries, Focus settings and media previews more reliably.\n- Read markers keep their place when the timeline groups events together.",
   "draft": false,
   "prerelease": false,
   "assets": [
     {
-      "name": "Metrix-1.0.3-20261217104037.zip",
-      "size": 88253555,
-      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/metrix-v1.0.3-20261217104037/Metrix-1.0.3-20261217104037.zip",
-      "digest": "sha256:95ddd15de718b743e4d9592a5c746d02cdb4939811fdbf060a3036c08cec7383"
+      "name": "Metrix-1.0.3-20261217104038.zip",
+      "size": 89005539,
+      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/metrix-v1.0.3-20261217104038/Metrix-1.0.3-20261217104038.zip",
+      "digest": "sha256:c0eed3ec3b02631dc1781bec6b23f0096301e02917b1431140cea6e996d5c52b"
     }
   ]
 }
