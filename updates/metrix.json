@@ -1,16 +1,16 @@
 {
-  "tag_name": "v1.0.3-20261217104038",
-  "name": "metrix-v1.0.3-20261217104038",
-  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/metrix-v1.0.3-20261217104038",
-  "body": "# Metrix 1.0.3\n\n- Recent conversations open faster. You can choose which chats to preload, and a slow room no longer holds up the next one when another finishes.\n- Editing a message refreshes fewer rows. Reply previews stay available when the same event arrives twice during sync.\n- Notifications handle duplicate deliveries, Focus settings and media previews more reliably.\n- Read markers keep their place when the timeline groups events together.",
+  "tag_name": "v1.0.3-20261217104050",
+  "name": "metrix-v1.0.3-20261217104050",
+  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/metrix-v1.0.3-20261217104050",
+  "body": "## Calls\n\n- Incoming calls keep the linked contact name and show the original calling service and media type separately where notification privacy settings allow it.\n- The Mac incoming-call card groups call actions and respects Reduce Motion.\n- On iPhone and iPad, choose Metrix in Default Apps and set separate Calling and Messaging Spaces in Metrix. Calls use MatrixRTC through CallKit, and messaging opens the matched conversation.\n- Save up to five missed-call replies in each Space. Choose or edit a reply in Calls before sending it to the original conversation.",
   "draft": false,
   "prerelease": false,
   "assets": [
     {
-      "name": "Metrix-1.0.3-20261217104038.zip",
-      "size": 89005539,
-      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/metrix-v1.0.3-20261217104038/Metrix-1.0.3-20261217104038.zip",
-      "digest": "sha256:c0eed3ec3b02631dc1781bec6b23f0096301e02917b1431140cea6e996d5c52b"
+      "name": "Metrix-1.0.3-20261217104050.zip",
+      "size": 80729404,
+      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/metrix-v1.0.3-20261217104050/Metrix-1.0.3-20261217104050.zip",
+      "digest": "sha256:278d734cfca142ec8c0e029079b495933072c8e5a3975f45ad3148178f0f03b6"
     }
   ]
 }
