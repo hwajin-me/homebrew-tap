@@ -1,16 +1,16 @@
 {
-  "tag_name": "v1.0.24",
-  "name": "vaultpass-v1.0.24",
-  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/vaultpass-v1.0.24",
-  "body": "## Import progress\n\n- Follow an import on iPhone or iPad through the system Live Activity when iOS grants background processing. Only progress is shown. If processing is unavailable, VaultPass asks you to keep the app open.\n- See the current item number even when an earlier replacement is waiting for links. Stop becomes unavailable while VaultPass finishes the transfer.\n- Touch the list to take control of scrolling. Reduce Motion keeps automatic scrolling off.",
+  "tag_name": "v1.0.25",
+  "name": "vaultpass-v1.0.25",
+  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/vaultpass-v1.0.25",
+  "body": "## SwiftUI previews for contributors\n\n- Open a SwiftUI file in Xcode to preview the screen or its components with fictional data. The live gallery lets you switch between item details and editing.\n- Compare empty, offline, dark and large-text layouts without connecting a vault. The new preview fixtures are limited to Debug builds.",
   "draft": false,
   "prerelease": false,
   "assets": [
     {
-      "name": "VaultPass-1.0.24.zip",
-      "size": 13672055,
-      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/vaultpass-v1.0.24/VaultPass-1.0.24.zip",
-      "digest": "sha256:fe7f80f16f54a0aab0e247a43ae9be612de14c39bd0cd983dfc29826f13b3d02"
+      "name": "VaultPass-1.0.25.zip",
+      "size": 13671744,
+      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/vaultpass-v1.0.25/VaultPass-1.0.25.zip",
+      "digest": "sha256:ea393fc3b65a750090a9c10df49f2079e71d0f6207906e36308f05972a0a9159"
     }
   ]
 }
