@@ -1,16 +1,16 @@
 {
-  "tag_name": "v2.7.4",
-  "name": "fanner-v2.7.4",
-  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/fanner-v2.7.4",
-  "body": "- Fan profiles now respect the minimum speed immediately when the chip reaches 80 \u00b0C, even with slow ramp settings or small temperature changes.\n- Fanner rechecks iCloud settings before replacing them and retries if another edit has arrived. Turning sync off cancels queued uploads.\n- Settings over 1 MB no longer replace the last readable cloud file.\n- Sync comparisons run off the main thread, and Wi-Fi and location updates avoid redundant profile checks.",
+  "tag_name": "v2.7.5",
+  "name": "fanner-v2.7.5",
+  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/fanner-v2.7.5",
+  "body": "- Adds 37 SwiftUI previews for contributors working on the dashboard, fan controls, charts, profiles, rules, menu bar, and settings in Xcode.\n- Preview fixtures cover high temperatures, missing fans, authorization prompts, and sync and update errors. The sample data is limited to Debug builds.",
   "draft": false,
   "prerelease": false,
   "assets": [
     {
       "name": "Fanner.dmg",
-      "size": 3967317,
-      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/fanner-v2.7.4/Fanner.dmg",
-      "digest": "sha256:164d19a7f86db7750ee677ff4538619fd4438c65f0320ee4490af116ac11325d"
+      "size": 3966339,
+      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/fanner-v2.7.5/Fanner.dmg",
+      "digest": "sha256:b666b478b8c00e1074fcc6a67f7a166ee0fa6f521756f5033e2eaa9fe7484758"
     }
   ]
 }
