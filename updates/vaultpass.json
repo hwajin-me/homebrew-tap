@@ -1,16 +1,16 @@
 {
-  "tag_name": "v1.0.25",
-  "name": "vaultpass-v1.0.25",
-  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/vaultpass-v1.0.25",
-  "body": "## SwiftUI previews for contributors\n\n- Open a SwiftUI file in Xcode to preview the screen or its components with fictional data. The live gallery lets you switch between item details and editing.\n- Compare empty, offline, dark and large-text layouts without connecting a vault. The new preview fixtures are limited to Debug builds.",
+  "tag_name": "v1.0.26",
+  "name": "vaultpass-v1.0.26",
+  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/vaultpass-v1.0.26",
+  "body": "**Full Changelog**: https://github.com/hwajin-me/vaultpass/compare/v1.0.25...v1.0.26",
   "draft": false,
   "prerelease": false,
   "assets": [
     {
-      "name": "VaultPass-1.0.25.zip",
-      "size": 13671744,
-      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/vaultpass-v1.0.25/VaultPass-1.0.25.zip",
-      "digest": "sha256:ea393fc3b65a750090a9c10df49f2079e71d0f6207906e36308f05972a0a9159"
+      "name": "VaultPass-1.0.26.zip",
+      "size": 13851713,
+      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/vaultpass-v1.0.26/VaultPass-1.0.26.zip",
+      "digest": "sha256:3249f7bd992feceac2b5f0bc1ad01bf5268f359721f13df53b8c9ab19a2d70e5"
     }
   ]
 }
