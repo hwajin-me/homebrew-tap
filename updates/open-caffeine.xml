@@ -3,13 +3,13 @@
     <channel>
         <title>Open Caffeine</title>
         <item>
-            <title>1.8.11</title>
-            <pubDate>Wed, 30 Dec 2026 17:58:25 +0900</pubDate>
-            <sparkle:version>39</sparkle:version>
-            <sparkle:shortVersionString>1.8.11</sparkle:shortVersionString>
+            <title>1.8.12</title>
+            <pubDate>Thu, 31 Dec 2026 21:27:47 +0900</pubDate>
+            <sparkle:version>40</sparkle:version>
+            <sparkle:shortVersionString>1.8.12</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-            <enclosure url="https://github.com/hwajin-me/homebrew-tap/releases/download/open-caffeine-v1.8.11/Open-Caffeine-1.8.11.zip" length="5890715" type="application/octet-stream" sparkle:edSignature="ZqgOIUJhgZT3i9/1tibu3+ggsJsxb70sC15rtq5Pex1cwj5WseEVyEmFVD4lB39d/D9SuPEAyJee9vPhzkPgAQ==" />
-        <description>&lt;pre&gt;- Added 26 SwiftUI previews for the menu, settings, profiles, conditions and About panel.
-- Isolated preview controls from live services and added layout and interaction tests for sample data.&lt;/pre&gt;</description></item>
+            <enclosure url="https://github.com/hwajin-me/homebrew-tap/releases/download/open-caffeine-v1.8.12/Open-Caffeine-1.8.12.zip" length="5897388" type="application/octet-stream" sparkle:edSignature="tZTVhuFREGHcIsjvaEKOSxvPVUEFS3FRNVAc/9EJ8uTXbxRmfZ2AXL0jPuQBrUgeluKODUJQcOnWn0buzCxFCQ==" />
+        <description>&lt;pre&gt;- In lid mode, Open Caffeine turns off the MacBook display when an external monitor is awake. A virtual screen alone cannot trigger this change.
+- If macOS cannot restore the built-in display when you open the lid or unplug the monitor, Open Caffeine retries automatically.&lt;/pre&gt;</description></item>
     </channel>
 </rss>

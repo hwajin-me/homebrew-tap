@@ -1,16 +1,16 @@
 {
-  "tag_name": "v1.8.11",
-  "name": "open-caffeine-v1.8.11",
-  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/open-caffeine-v1.8.11",
-  "body": "- Added 26 SwiftUI previews for the menu, settings, profiles, conditions and About panel.\n- Isolated preview controls from live services and added layout and interaction tests for sample data.",
+  "tag_name": "v1.8.12",
+  "name": "open-caffeine-v1.8.12",
+  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/open-caffeine-v1.8.12",
+  "body": "- In lid mode, Open Caffeine turns off the MacBook display when an external monitor is awake. A virtual screen alone cannot trigger this change.\n- If macOS cannot restore the built-in display when you open the lid or unplug the monitor, Open Caffeine retries automatically.",
   "draft": false,
   "prerelease": false,
   "assets": [
     {
-      "name": "Open-Caffeine-1.8.11.zip",
-      "size": 5890715,
-      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/open-caffeine-v1.8.11/Open-Caffeine-1.8.11.zip",
-      "digest": "sha256:80812136b89963dfb05d7da532b75357ffcebe8e2175df2e9d5cca8ea272788e"
+      "name": "Open-Caffeine-1.8.12.zip",
+      "size": 5897388,
+      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/open-caffeine-v1.8.12/Open-Caffeine-1.8.12.zip",
+      "digest": "sha256:fd4044a48cb7f061d1cdc0a39c17784e0e2e48edd1268a7894f34eace9980d2f"
     }
   ]
 }
