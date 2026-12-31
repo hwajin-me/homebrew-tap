@@ -1,16 +1,16 @@
 {
-  "tag_name": "v1.0.26",
-  "name": "vaultpass-v1.0.26",
-  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/vaultpass-v1.0.26",
-  "body": "**Full Changelog**: https://github.com/hwajin-me/vaultpass/compare/v1.0.25...v1.0.26",
+  "tag_name": "v1.0.27",
+  "name": "vaultpass-v1.0.27",
+  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/vaultpass-v1.0.27",
+  "body": "## One-time codes in Safari and AutoFill\n\n- Safari on iPhone and iPad now offers the code button for logins with a valid authenticator key.\n- Search for a saved code by name, username or `has:otp` when a website or app has no matching suggestion.\n- If a suggestion no longer matches the saved URL, AutoFill opens manual selection. Confirm before filling a code on another site or when the destination is unknown.\n- Show cached website and custom icons in the VaultPass AutoFill picker without making network requests.",
   "draft": false,
   "prerelease": false,
   "assets": [
     {
-      "name": "VaultPass-1.0.26.zip",
-      "size": 13851713,
-      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/vaultpass-v1.0.26/VaultPass-1.0.26.zip",
-      "digest": "sha256:3249f7bd992feceac2b5f0bc1ad01bf5268f359721f13df53b8c9ab19a2d70e5"
+      "name": "VaultPass-1.0.27.zip",
+      "size": 13901154,
+      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/vaultpass-v1.0.27/VaultPass-1.0.27.zip",
+      "digest": "sha256:c89408f2ccaa54e005f74a8c1f58004c879b770f69e93cfbcc8603860a9cc041"
     }
   ]
 }
