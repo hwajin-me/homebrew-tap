@@ -1,16 +1,16 @@
 {
-  "tag_name": "v1.0.3-20261217104050",
-  "name": "metrix-v1.0.3-20261217104050",
-  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/metrix-v1.0.3-20261217104050",
-  "body": "## Calls\n\n- Incoming calls keep the linked contact name and show the original calling service and media type separately where notification privacy settings allow it.\n- The Mac incoming-call card groups call actions and respects Reduce Motion.\n- On iPhone and iPad, choose Metrix in Default Apps and set separate Calling and Messaging Spaces in Metrix. Calls use MatrixRTC through CallKit, and messaging opens the matched conversation.\n- Save up to five missed-call replies in each Space. Choose or edit a reply in Calls before sending it to the original conversation.",
+  "tag_name": "v1.0.3-20261217104053",
+  "name": "metrix-v1.0.3-20261217104053",
+  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/metrix-v1.0.3-20261217104053",
+  "body": "## Mac\n\n- The menu bar item can show today's meetings and more. Choose what it shows in Settings \u2192 Menu Bar.\n- Settings are grouped into clearer sections, with more options for calls, including the ringtone and call quality.\n\n## Calls\n\n- Calls settings can replace a call's encryption key at once when someone is removed. It is off by default, as it has not been tested on an iPhone and iPad yet.\n- Moving between a call and its chat is steadier.\n\n## Messages and files\n\n- Files shared from another app are kept until they are sent, also when sending fails or Metrix quits.\n- A malformed sticker pack no longer makes Metrix quit.\n- Contact links are checked against your address book again before they are written.\n\n## Connection\n\n- The connection status in Settings shows outages and the sign-in status of bridges.\n- When the MatrixRTC connection falls back to HTTPS, you can choose Retry MatrixRTC Now in Settings.",
   "draft": false,
   "prerelease": false,
   "assets": [
     {
-      "name": "Metrix-1.0.3-20261217104050.zip",
-      "size": 80729404,
-      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/metrix-v1.0.3-20261217104050/Metrix-1.0.3-20261217104050.zip",
-      "digest": "sha256:278d734cfca142ec8c0e029079b495933072c8e5a3975f45ad3148178f0f03b6"
+      "name": "Metrix-1.0.3-20261217104053.zip",
+      "size": 81660908,
+      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/metrix-v1.0.3-20261217104053/Metrix-1.0.3-20261217104053.zip",
+      "digest": "sha256:dbb3d463b8523af6ea3994075b4ea212b0299c95f09082774204955a84fa6981"
     }
   ]
 }
