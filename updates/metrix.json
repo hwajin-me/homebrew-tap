@@ -1,16 +1,16 @@
 {
-  "tag_name": "v1.0.4-20261217104054",
-  "name": "metrix-v1.0.4-20261217104054",
-  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/metrix-v1.0.4-20261217104054",
-  "body": "## Updates\n\n- Check for Updates also asks your homeserver. Metrix uses its build only when it is newer than the one here. It needs a Rustrix server that offers one.",
+  "tag_name": "v1.0.5-20261217104055",
+  "name": "metrix-v1.0.5-20261217104055",
+  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/metrix-v1.0.5-20261217104055",
+  "body": "## Calls and invitations\n\n- Calling the same room again right after hanging up no longer mixes up the two calls: a declined call is the one that ends.\n- An invitation is answered once, even when you click twice, and its page closes when you decline it in the list.\n\n## History and privacy\n\n- Metrix loads history again when your homeserver reports that it was repaired. It waits while a call, an upload or an unsent message is under way. It needs a Rustrix server that reports this.\n- Signing out also erases what the call assistant kept.",
   "draft": false,
   "prerelease": false,
   "assets": [
     {
-      "name": "Metrix-1.0.4-20261217104054.zip",
-      "size": 81670834,
-      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/metrix-v1.0.4-20261217104054/Metrix-1.0.4-20261217104054.zip",
-      "digest": "sha256:abc444df5ccaab290d1e5f0f513fa0135147a3614620604e0a228673cdebe78d"
+      "name": "Metrix-1.0.5-20261217104055.zip",
+      "size": 81682899,
+      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/metrix-v1.0.5-20261217104055/Metrix-1.0.5-20261217104055.zip",
+      "digest": "sha256:154da4c6c529d3dddfb708bd237d5c28f2cae9fc987f5d854aff9c11c60c564a"
     }
   ]
 }
