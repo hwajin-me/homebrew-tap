@@ -1,16 +1,16 @@
 {
-  "tag_name": "v1.0.7-20261217104057",
-  "name": "metrix-v1.0.7-20261217104057",
-  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/metrix-v1.0.7-20261217104057",
-  "body": "Calls and notifications\n- A call no longer keeps ringing on iPhone when its push arrives after the caller gave up.\n- The Mac no longer reports a call as missed that you took on another device while the Mac was offline, and a late older ring no longer cuts a newer one short.\n- A message whose alert could not be shown is left to its push. Placeholder alerts are replaced more reliably.\n- Calls through the phone bridge: a keypad, hold, and the other call, where the bridge supports them.\n- A chosen sound output is kept between calls.\n\nMessages and files\n- Files that were not sent yet are kept over a restart.\n- The app says when a save, a file or an update failed.\n\nAccounts\n- Actions that were still waiting stay with the account they were started in.",
+  "tag_name": "v1.0.8-20261217104058",
+  "name": "metrix-v1.0.8-20261217104058",
+  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/metrix-v1.0.8-20261217104058",
+  "body": "Calls\n- The app says when the server records a call, and a recorder no longer counts as a caller.\n- Your own recording is prepared without holding up the window, and can be cancelled while it is prepared.\n- Somebody who joins as a caller later is told of a recording that is running.\n- A call you already answered is no longer ended when iPhone confirms it late.\n\nApp\n- Smoother timelines, and clearer notification, device and encryption settings.\n- Background updates wait for the pushed message before they finish.",
   "draft": false,
   "prerelease": false,
   "assets": [
     {
-      "name": "Metrix-1.0.7-20261217104057.zip",
-      "size": 81812272,
-      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/metrix-v1.0.7-20261217104057/Metrix-1.0.7-20261217104057.zip",
-      "digest": "sha256:8c9d528f9b544de28aca0e04c611d85bf37bf41446b50bf237bafa5eff471cab"
+      "name": "Metrix-1.0.8-20261217104058.zip",
+      "size": 81835268,
+      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/metrix-v1.0.8-20261217104058/Metrix-1.0.8-20261217104058.zip",
+      "digest": "sha256:30539279a337e1752cb0839118922dc384300a94349184b78142f6ee10a67953"
     }
   ]
 }
