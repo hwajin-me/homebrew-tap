@@ -1,16 +1,16 @@
 {
-  "tag_name": "v1.0.6-20261217104056",
-  "name": "metrix-v1.0.6-20261217104056",
-  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/metrix-v1.0.6-20261217104056",
-  "body": "- Keeps a message that you send at the very moment the app loads a room's history again. In 1.0.5 such a message could be lost together with the local cache.",
+  "tag_name": "v1.0.7-20261217104057",
+  "name": "metrix-v1.0.7-20261217104057",
+  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/metrix-v1.0.7-20261217104057",
+  "body": "Calls and notifications\n- A call no longer keeps ringing on iPhone when its push arrives after the caller gave up.\n- The Mac no longer reports a call as missed that you took on another device while the Mac was offline, and a late older ring no longer cuts a newer one short.\n- A message whose alert could not be shown is left to its push. Placeholder alerts are replaced more reliably.\n- Calls through the phone bridge: a keypad, hold, and the other call, where the bridge supports them.\n- A chosen sound output is kept between calls.\n\nMessages and files\n- Files that were not sent yet are kept over a restart.\n- The app says when a save, a file or an update failed.\n\nAccounts\n- Actions that were still waiting stay with the account they were started in.",
   "draft": false,
   "prerelease": false,
   "assets": [
     {
-      "name": "Metrix-1.0.6-20261217104056.zip",
-      "size": 81683235,
-      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/metrix-v1.0.6-20261217104056/Metrix-1.0.6-20261217104056.zip",
-      "digest": "sha256:8b7baea69e144b043d68a05565b514e01c76d788a143809893461c838eeef625"
+      "name": "Metrix-1.0.7-20261217104057.zip",
+      "size": 81812272,
+      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/metrix-v1.0.7-20261217104057/Metrix-1.0.7-20261217104057.zip",
+      "digest": "sha256:8c9d528f9b544de28aca0e04c611d85bf37bf41446b50bf237bafa5eff471cab"
     }
   ]
 }
