@@ -1,16 +1,16 @@
 {
-  "tag_name": "v1.0.9-20261217104061",
-  "name": "metrix-v1.0.9-20261217104061",
-  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/metrix-v1.0.9-20261217104061",
-  "body": "Storage\n- Choose where chat files and recordings are kept: in iCloud Drive or on this device only.\n- Recordings from several devices are merged, and a conflicting copy is kept instead of replaced.\n- A deleted recording stays deleted on your other devices.\n- The sync status tells a recording that iCloud removed from this device from one that is missing.\n\nCalls\n- Choose the recording quality: Compact, Balanced or High.\n- Recordings are compressed while the call runs.\n\nApp\n- Bridged rooms show the right service, including KakaoTalk.\n- A busy edit history database is tried again instead of losing an edit.",
+  "tag_name": "v1.0.10-20261217104062",
+  "name": "metrix-v1.0.10-20261217104062",
+  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/metrix-v1.0.10-20261217104062",
+  "body": "Calls\n- An incoming call rings through PushKit from your own server.\n- A late request to end a call no longer ends the newer one.\n- A call answered on another device is checked again when the server could not tell.\n\nMessages\n- One message with very deep formatting can no longer freeze the app.\n- Messages of an unknown kind show their text.\n- A quick reply in a banner that could not be sent is moved to the room's draft. In a thread it stays in the banner.\n- Jumps to a message stay in view, and read markers and the scroll position are more reliable.\n- Nothing is forwarded or sent as a sticker once a sign-out has begun.\n\nBrowser and sign-in\n- Cleared browser data stays cleared, also when another device has older changes.\n- New devices sign in by themselves again, and saved sign-ins are kept apart by account.\n\nApp\n- Keychain, iCloud and file work is off the main thread, for smoother scrolling.\n- The Mac conversation toolbar is redrawn.",
   "draft": false,
   "prerelease": false,
   "assets": [
     {
-      "name": "Metrix-1.0.9-20261217104061.zip",
-      "size": 81850218,
-      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/metrix-v1.0.9-20261217104061/Metrix-1.0.9-20261217104061.zip",
-      "digest": "sha256:06c3e8879c1c3ce08c3bc993d9d9a908942581ce25f5ea5ab0bdfc3181a38ffe"
+      "name": "Metrix-1.0.10-20261217104062.zip",
+      "size": 82427218,
+      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/metrix-v1.0.10-20261217104062/Metrix-1.0.10-20261217104062.zip",
+      "digest": "sha256:efddeae45c2281777314dfebea8013c1670243e2d69e5c2b30f63d105c7074a2"
     }
   ]
 }
