@@ -2,8 +2,8 @@
 # frozen_string_literal: true
 
 cask "mugshot" do
-  version "2.1.9"
-  sha256 "b90b744fe3b9e8469fdaba92779c8cfc07603629808eb50109636a96c3049818"
+  version "2.1.10"
+  sha256 "c6e7e480d5a60703b57d20f6322d865ba5d1f6d6c5a7d36cd127d031ba72a183"
 
   url "https://github.com/hwajin-me/homebrew-tap/releases/download/mugshot-v#{version}/Mugshot.pkg"
   name "Mugshot"

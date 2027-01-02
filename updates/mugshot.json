@@ -1,16 +1,16 @@
 {
-  "tag_name": "v2.1.9",
-  "name": "mugshot-v2.1.9",
-  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/mugshot-v2.1.9",
-  "body": "- A Touch ID prompt that is still appearing when your face matches no longer ends the attempt: Mugshot waits for its button and then presses \"Use Password\" or \"Use PIN\".\n\n- Settings \u203a Tests starts each authentication and the screen lock with a button, and shows a log you can copy.",
+  "tag_name": "v2.1.10",
+  "name": "mugshot-v2.1.10",
+  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/mugshot-v2.1.10",
+  "body": "- When a deferred system prompt appears late or a face scan never starts, Mugshot shows a brief notice. If several prompts are visible, the notice shows their count and leaves the choice to you.\n- The menu bar icon resets after a missing scan completion signal even with Reduce Motion enabled.\n- Settings \u203a Tests now includes a fingerprint-only Touch ID check with the macOS error code if it fails. The existing password panel test remains available.",
   "draft": false,
   "prerelease": false,
   "assets": [
     {
       "name": "Mugshot.pkg",
-      "size": 41721602,
-      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/mugshot-v2.1.9/Mugshot.pkg",
-      "digest": "sha256:b90b744fe3b9e8469fdaba92779c8cfc07603629808eb50109636a96c3049818"
+      "size": 41730729,
+      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/mugshot-v2.1.10/Mugshot.pkg",
+      "digest": "sha256:c6e7e480d5a60703b57d20f6322d865ba5d1f6d6c5a7d36cd127d031ba72a183"
     }
   ]
 }

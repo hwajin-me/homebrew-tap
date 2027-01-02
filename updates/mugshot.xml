@@ -3,15 +3,15 @@
     <channel>
         <title>Mugshot</title>
         <item>
-            <title>2.1.9</title>
-            <pubDate>Thu, 31 Dec 2026 15:28:19 +0900</pubDate>
-            <sparkle:version>121</sparkle:version>
-            <sparkle:shortVersionString>2.1.9</sparkle:shortVersionString>
+            <title>2.1.10</title>
+            <pubDate>Sat, 02 Jan 2027 21:52:36 +0900</pubDate>
+            <sparkle:version>123</sparkle:version>
+            <sparkle:shortVersionString>2.1.10</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <enclosure url="https://github.com/hwajin-me/homebrew-tap/releases/download/mugshot-v2.1.9/Mugshot.dmg" length="41131501" type="application/octet-stream" sparkle:edSignature="9XLkVnP+mtoN/zqwwtk76Lho3Dxe8JxX4uGzzbDVIOwEQ4xlOBunLsQqciVufAB9J7ZFSaMJmDZNzOPRmY0NAA==" />
-        <description>&lt;pre&gt;- A Touch ID prompt that is still appearing when your face matches no longer ends the attempt: Mugshot waits for its button and then presses &amp;quot;Use Password&amp;quot; or &amp;quot;Use PIN&amp;quot;.
-
-- Settings › Tests starts each authentication and the screen lock with a button, and shows a log you can copy.&lt;/pre&gt;</description></item>
+            <enclosure url="https://github.com/hwajin-me/homebrew-tap/releases/download/mugshot-v2.1.10/Mugshot.dmg" length="41140519" type="application/octet-stream" sparkle:edSignature="f/dtMOzRU3R3JeSiEx9lhN86uAZQi/K8aNYQvzGHrzKocp0dOZ3dQAFo0yQZDUdDvjrobrNS/M8GBkixjFkMAw==" />
+        <description>&lt;pre&gt;- When a deferred system prompt appears late or a face scan never starts, Mugshot shows a brief notice. If several prompts are visible, the notice shows their count and leaves the choice to you.
+- The menu bar icon resets after a missing scan completion signal even with Reduce Motion enabled.
+- Settings › Tests now includes a fingerprint-only Touch ID check with the macOS error code if it fails. The existing password panel test remains available.&lt;/pre&gt;</description></item>
     </channel>
 </rss>
