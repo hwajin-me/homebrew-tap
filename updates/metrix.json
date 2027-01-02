@@ -1,16 +1,16 @@
 {
-  "tag_name": "v1.0.8-20261217104058",
-  "name": "metrix-v1.0.8-20261217104058",
-  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/metrix-v1.0.8-20261217104058",
-  "body": "Calls\n- The app says when the server records a call, and a recorder no longer counts as a caller.\n- Your own recording is prepared without holding up the window, and can be cancelled while it is prepared.\n- Somebody who joins as a caller later is told of a recording that is running.\n- A call you already answered is no longer ended when iPhone confirms it late.\n\nApp\n- Smoother timelines, and clearer notification, device and encryption settings.\n- Background updates wait for the pushed message before they finish.",
+  "tag_name": "v1.0.9-20261217104061",
+  "name": "metrix-v1.0.9-20261217104061",
+  "html_url": "https://github.com/hwajin-me/homebrew-tap/releases/tag/metrix-v1.0.9-20261217104061",
+  "body": "Storage\n- Choose where chat files and recordings are kept: in iCloud Drive or on this device only.\n- Recordings from several devices are merged, and a conflicting copy is kept instead of replaced.\n- A deleted recording stays deleted on your other devices.\n- The sync status tells a recording that iCloud removed from this device from one that is missing.\n\nCalls\n- Choose the recording quality: Compact, Balanced or High.\n- Recordings are compressed while the call runs.\n\nApp\n- Bridged rooms show the right service, including KakaoTalk.\n- A busy edit history database is tried again instead of losing an edit.",
   "draft": false,
   "prerelease": false,
   "assets": [
     {
-      "name": "Metrix-1.0.8-20261217104058.zip",
-      "size": 81835268,
-      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/metrix-v1.0.8-20261217104058/Metrix-1.0.8-20261217104058.zip",
-      "digest": "sha256:30539279a337e1752cb0839118922dc384300a94349184b78142f6ee10a67953"
+      "name": "Metrix-1.0.9-20261217104061.zip",
+      "size": 81850218,
+      "browser_download_url": "https://github.com/hwajin-me/homebrew-tap/releases/download/metrix-v1.0.9-20261217104061/Metrix-1.0.9-20261217104061.zip",
+      "digest": "sha256:06c3e8879c1c3ce08c3bc993d9d9a908942581ce25f5ea5ab0bdfc3181a38ffe"
     }
   ]
 }
